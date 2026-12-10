@@ -1,0 +1,13 @@
+services:
+  telegram-auto-shop:
+    build:
+      context: ../..
+      dockerfile: starters/telegram-auto-shop-bot/Dockerfile
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - bot_data:/app/starters/telegram-auto-shop-bot/data
+
+volumes:
+  bot_data:

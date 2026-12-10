@@ -1,0 +1,42 @@
+{
+  "4501001": {
+    "sku_code": "GPT_PLUS_1M",
+    "mode": "redemption",
+    "fulfillment_type": "direct_topup",
+    "hosted_skin": "kinetic_monolith",
+    "lang": "ru",
+    "title_ru": "ChatGPT Plus 1 месяц (авто-активация без передачи пароля)"
+  },
+  "4501002": {
+    "sku_code": "CLD_PRO_1M",
+    "mode": "redemption",
+    "fulfillment_type": "direct_topup",
+    "hosted_skin": "swiss_ticket",
+    "lang": "ru",
+    "title_ru": "Claude Pro 1 месяц (белая ссылка активации)"
+  },
+  "4501003": {
+    "sku_code": "AI_VCARD_CURSOR_20",
+    "mode": "redemption",
+    "fulfillment_type": "disposable_card",
+    "hosted_skin": "pocket_glass",
+    "lang": "ru",
+    "title_ru": "Cursor Pro $20 — Одноразовая карта Visa США (72ч, блок на cursor.com)"
+  },
+  "4501004": {
+    "sku_code": "AI_VCARD_MJ_30",
+    "mode": "redemption",
+    "fulfillment_type": "disposable_card",
+    "hosted_skin": "kinetic_monolith",
+    "lang": "ru",
+    "title_ru": "Midjourney Standard $30 — Карта 72ч с FX-буфером +10%"
+  },
+  "4501005": {
+    "sku_code": "INV_GPT_PLUS_ACC_1M",
+    "mode": "redemption",
+    "fulfillment_type": "inventory",
+    "hosted_skin": "swiss_ticket",
+    "lang": "ru",
+    "title_ru": "Готовый аккаунт ChatGPT Plus (30 дней, атомарная выдача)"
+  }
+}

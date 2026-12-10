@@ -1,0 +1,58 @@
+{
+  "gpt_plus_1m": {
+    "sku_code": "GPT_PLUS_1M",
+    "mode": "redemption",
+    "fulfillment_type": "direct_topup",
+    "hosted_skin": "kinetic_monolith",
+    "expires_in_seconds": 86400,
+    "notes": "ChatGPT Plus 1M white-label redemption link (buyer enters Session JSON on zero-watermark /r/:token page; auto-cancel renewal supported)"
+  },
+  "claude_pro_1m": {
+    "sku_code": "CLD_PRO_1M",
+    "mode": "redemption",
+    "fulfillment_type": "direct_topup",
+    "hosted_skin": "swiss_ticket",
+    "expires_in_seconds": 86400,
+    "notes": "Claude Pro 1M redemption link (auto_cancel_renewal_supported=false; buyer sees explicit manual cancel reminder)"
+  },
+  "gemini_pro_1m": {
+    "sku_code": "GEM_PRO_1M",
+    "mode": "redemption",
+    "fulfillment_type": "direct_topup",
+    "hosted_skin": "pocket_glass",
+    "expires_in_seconds": 86400,
+    "notes": "Gemini AI Pro 1M redemption link (Cookie JSON <= 256KB; auto-cancel renewal supported)"
+  },
+  "grok_super_1m": {
+    "sku_code": "GRK_SUPER_1M",
+    "mode": "redemption",
+    "fulfillment_type": "direct_topup",
+    "hosted_skin": "kinetic_monolith",
+    "expires_in_seconds": 86400,
+    "notes": "SuperGrok 1M redemption link (preflight + auto-cancel renewal supported)"
+  },
+  "cursor_pro_20_card": {
+    "sku_code": "AI_VCARD_CURSOR_20",
+    "mode": "recharge_pool",
+    "fulfillment_type": "disposable_card",
+    "scene": "cursor",
+    "amount_minor": 2000,
+    "max_accounts_per_card": 5,
+    "auto_reclaim_hours": 72,
+    "notes": "Issues a 72h cursor.com-locked card on first order, then recharges active card at 0 second open fee for up to 5 accounts ($0.22-$0.52 amortized open fee)"
+  },
+  "midjourney_std_30_card": {
+    "sku_code": "AI_VCARD_MJ_30",
+    "mode": "redemption",
+    "fulfillment_type": "disposable_card",
+    "hosted_skin": "kinetic_monolith",
+    "expires_in_seconds": 86400,
+    "notes": "Midjourney Standard $30 72h merchant-locked virtual card via buyer /r/:token link"
+  },
+  "gpt_plus_instant_acc": {
+    "sku_code": "INV_GPT_PLUS_ACC_1M",
+    "mode": "inventory",
+    "fulfillment_type": "inventory",
+    "notes": "Atomic-locked instant ChatGPT Plus ready account (zero oversell)"
+  }
+}

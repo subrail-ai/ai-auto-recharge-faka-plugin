@@ -1,0 +1,13 @@
+{
+  "default_markup_pct": 25,
+  "amortized_card_open_fee_minor": 52,
+  "overrides": {
+    "GPT_PLUS_1M": { "retail_minor": 2390 },
+    "CLD_PRO_1M": { "retail_minor": 3190 },
+    "GEM_PRO_1M": { "retail_minor": 2990 },
+    "GRK_SUPER_1M": { "retail_minor": 4290 },
+    "AI_VCARD_CURSOR_20": { "retail_minor": 2690 },
+    "AI_VCARD_MJ_30": { "retail_minor": 3890 },
+    "INV_GPT_PLUS_ACC_1M": { "retail_minor": 1990 }
+  }
+}

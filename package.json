@@ -1,0 +1,32 @@
+{
+  "name": "@subrail/ai-auto-recharge-faka-plugin",
+  "version": "1.0.0",
+  "description": "Zero-dependency Node 20+ ESM fulfillment gateway, Digiseller/Plati adapter, and Telegram auto-shop starter for SubRail AI subscription & merchant-locked virtual card fulfillment.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "test": "node --test",
+    "demo": "node scripts/demo-profit-check.mjs",
+    "start:dujiao": "node connectors/dujiao-next-webhook/src/server.mjs",
+    "start:digiseller": "node connectors/digiseller-plati/src/digiseller-handler.mjs",
+    "start:bot": "node starters/telegram-auto-shop-bot/src/bot.mjs"
+  },
+  "keywords": [
+    "subrail",
+    "ai-subscription",
+    "virtual-card",
+    "dujiao-next",
+    "digiseller",
+    "plati-market",
+    "telegram-bot",
+    "webhook"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/subrail-ai/ai-auto-recharge-faka-plugin.git"
+  },
+  "homepage": "https://subrailapi.com"
+}
