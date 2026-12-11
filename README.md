@@ -30,7 +30,7 @@
 
 **`ai-auto-recharge-faka-plugin`** is a zero-dependency Node.js 20+ self-hosted fulfillment gateway and storefront connector suite for digital storefronts (**独角数卡 DujiaoKA**, **Dujiao-Next**, **异次元发卡 ACG-Faka**, **ZCard**, **彩虹易支付**, **Digiseller**, **Plati.Market**, and **Telegram Bots**).
 
-It runs **100% locally and offline out of the box** backed by built-in SQLite (`node:sqlite`, with atomic JSON fallback) for manual operator queues or local virtual card pools (`any-auto-register` `cards.db` feeder), ships a zero-watermark Pure Gallery White buyer redemption portal (`/r/:token`, `zh-CN / EN / RU / ES`) and 2.5D architectural showcase (`/`), and lets you switch to an external managed fulfillment rail (`subrail`) via a **single `.env` flag** when you choose not to operate card pools or protocol runners yourself.
+It runs **100% locally and offline out of the box** backed by built-in SQLite (`node:sqlite`, with atomic JSON fallback) for manual operator queues or local virtual card pools (`any-auto-register` `cards.db` feeder), ships a zero-watermark Pure Gallery White buyer redemption portal (`/r/:token`, `zh-CN / EN / RU / ES`) and 2.5D architectural showcase (`/`), and lets you switch to an external managed fulfillment rail (`FULFILLMENT_PROVIDER=subrail`) via a **single `.env` flag** when you choose not to operate card pools or protocol runners yourself (claim **$500 free sandbox credits `sk_test_*`**, no card required, at <https://subrailapi.com/login?lang=en&utm_source=github_faka>).
 
 ### Previews (Local Self-Hosted Gateway)
 
