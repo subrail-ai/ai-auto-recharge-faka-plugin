@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SubRail · 自托管 AI 充值与 72h 虚拟卡发卡网关</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230A0B0E'/%3E%3Cpath d='M6.5 9.5h11M6.5 14.5h11' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/uiverse-kit.css" />
+  <link rel="stylesheet" href="/parallax.css" />
+</head>
+<body>
+  <!-- Sticky Architectural Chameleon Topbar + Continuous Scroll Progress Hairline -->
+  <header class="gw-topbar" id="topHeader">
+    <div class="gw-scroll-progress" id="scrollProgressBar" aria-hidden="true"></div>
+    <div class="gw-topbar-inner">
+      <a href="#top" class="gw-brand" id="brandHomeLink">
+        <span class="gw-brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <rect x="2.5" y="5" width="19" height="4.5" rx="1.2" stroke="currentColor" stroke-width="1.7" />
+            <rect x="2.5" y="14.5" width="19" height="4.5" rx="1.2" stroke="currentColor" stroke-width="1.7" />
+            <path d="M8 9.5V14.5M16 9.5V14.5" stroke="currentColor" stroke-width="1.7" />
+            <circle cx="12" cy="12" r="1.4" fill="currentColor" />
+          </svg>
+        </span>
+        <span class="gw-brand-wordmark">SUBRAIL</span>
+      </a>
+
+      <nav class="gw-nav" id="topNavLinks" aria-label="主导航">
+        <a href="#preflight-studio" data-nav-section="preflight-studio">离线预检</a>
+        <a href="#card-hardware" data-nav-section="card-hardware">72h 虚拟卡</a>
+        <a href="#demos-and-repos" data-nav-section="demos-and-repos">自提演示</a>
+      </nav>
+
+      <div class="gw-topbar-actions">
+        <button type="button" class="uv-btn-white" id="openLookupBtn">凭证查询</button>
+        <a href="/r/rdm_demo_cursor_card72h" class="uv-btn-primary">
+          <span class="uv-label">白板兑换台</span>
+          <span class="uv-arrow-relay" aria-hidden="true">
+            <svg viewBox="0 0 14 14" fill="none"><path d="M2.5 7H11.5M11.5 7L7.5 3M11.5 7L7.5 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg viewBox="0 0 14 14" fill="none"><path d="M2.5 7H11.5M11.5 7L7.5 3M11.5 7L7.5 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="px-stage" id="top">
+    <!-- ====================================================================
+         ACT 1: ARCHITECTURAL HERO + ABOVE-THE-FOLD LIVE 3-RAIL WORKBENCH
+         Attio atmospheric bottom glow + 8px optical louvers + Clerk 6-layer frame
+         ==================================================================== -->
+    <section class="gw-hero" aria-label="核心架构总览">
+      <div class="gw-hero-atmosphere" aria-hidden="true"></div>
+      <div class="gw-hero-louvers" aria-hidden="true"></div>
+
+      <div class="gw-container gw-hero-head">
+        <h1 class="gw-hero-h1" data-qa-text>
+          发卡站直连的 AI 直充<span class="gw-ink-muted gw-block-line">与 72h 虚拟卡交付网关</span>
+        </h1>
+        <p class="gw-hero-sub" data-qa-text>
+          零水印白板自提、充前 0 扣款体检与 72 小时一卡多用池。离线即可独立托管，配一行密钥无缝切入自动履约。
+        </p>
+
+        <div class="gw-hero-cta-bar">
+          <a href="/r/rdm_demo_chatgpt_direct" class="uv-btn-primary gw-hero-primary" id="heroRedeemBtn">
+            <span class="uv-label">体验白板自提台</span>
+            <span class="uv-arrow-relay" aria-hidden="true">
+              <svg viewBox="0 0 14 14" fill="none"><path d="M2.5 7H11.5M11.5 7L7.5 3M11.5 7L7.5 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <svg viewBox="0 0 14 14" fill="none"><path d="M2.5 7H11.5M11.5 7L7.5 3M11.5 7L7.5 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </a>
+
+          <div class="gw-cli-pill" aria-label="本地一键启动命令">
+            <span class="gw-cli-prompt" aria-hidden="true">$</span>
+            <code id="heroCliCmd">npm run start:gateway</code>
+            <button type="button" class="uv-copy uv-copy-light gw-cli-copy" id="heroCliCopyBtn" aria-label="复制启动命令">
+              <span data-text-end="已复制!" data-text-initial="复制命令" class="uv-tooltip"></span>
+              <svg class="uv-clipboard" viewBox="0 0 6.35 6.35" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M2.43.265c-.3 0-.548.236-.573.53h-.328a.74.74 0 0 0-.735.734v3.822a.74.74 0 0 0 .735.734H4.82a.74.74 0 0 0 .735-.734V1.529a.74.74 0 0 0-.735-.735h-.328a.58.58 0 0 0-.573-.53zm0 .529h1.49c.032 0 .049.017.049.049v.431c0 .032-.017.049-.049.049H2.43c-.032 0-.05-.017-.05-.049V.843c0-.032.018-.05.05-.05zm-.901.53h.328c.026.292.274.528.573.528h1.49a.58.58 0 0 0 .573-.529h.328a.2.2 0 0 1 .206.206v3.822a.2.2 0 0 1-.206.205H1.53a.2.2 0 0 1-.206-.205V1.529a.2.2 0 0 1 .206-.206z"/></svg>
+              <svg class="uv-checkmark" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M9.707 19.121a.997.997 0 0 1-1.414 0l-5.646-5.647a1.5 1.5 0 0 1 0-2.121l.707-.707a1.5 1.5 0 0 1 2.121 0L9 14.171l9.525-9.525a1.5 1.5 0 0 1 2.121 0l.707.707a1.5 1.5 0 0 1 0 2.121z"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Above-the-Fold Interactive 3-Rail Hardware Workbench -->
+      <div class="gw-container gw-workbench-wrap">
+        <div class="gw-workbench-shell" id="heroWorkbench">
+          <!-- Luminous Cross-Rail Signal Pulses -->
+          <div class="gw-rail-pulse gw-rail-pulse-1" id="railPulse1" aria-hidden="true"></div>
+          <div class="gw-rail-pulse gw-rail-pulse-2" id="railPulse2" aria-hidden="true"></div>
+
+          <div class="gw-workbench-grid">
+            <!-- Left Rail: Interactive Signed Storefront Webhook -->
+            <div class="gw-wb-col gw-wb-left">
+              <div class="gw-wb-col-head">
+                <span class="gw-wb-label">发卡站支付回调</span>
+                <button type="button" class="gw-fire-btn" id="heroFireHookBtn">触发回调 ▸</button>
+              </div>
+
+              <div class="gw-wb-sku-tabs" id="heroSkuTabs" role="tablist" aria-label="切换模拟订单商品">
+                <button type="button" class="gw-wb-sku-btn is-active" data-hero-sku="cursor">Cursor 72h</button>
+                <button type="button" class="gw-wb-sku-btn" data-hero-sku="midjourney">MJ 72h</button>
+                <button type="button" class="gw-wb-sku-btn" data-hero-sku="chatgpt">GPT 直充</button>
+              </div>
+
+              <div class="gw-code-block" id="heroWebhookCode" aria-label="发卡站签名载荷示例">
+                <div><span class="tok-k">"platform"</span>: <span class="tok-s">"dujiao-next"</span>,</div>
+                <div><span class="tok-k">"order_sn"</span>: <span class="tok-s" id="hwOrderSn">"DJ20261211088"</span>,</div>
+                <div><span class="tok-k">"sku_code"</span>: <span class="tok-s" id="hwSkuCode">"AI_VCARD_CURSOR_20"</span>,</div>
+                <div><span class="tok-k">"hmac_sha256"</span>: <span class="tok-b">"verified_raw_buf"</span>,</div>
+                <div><span class="tok-k">"idempotency"</span>: <span class="tok-g">"locked_once"</span></div>
+              </div>
+              <div class="gw-wb-foot-meta">
+                <span class="gw-live-dot" aria-hidden="true"></span>
+                <code id="heroHealthLine">网关在线 · SQLite 幂等锁就绪</code>
+              </div>
+            </div>
+
+            <!-- Center Stage: True Multi-Plane Z-Depth Grab-to-Spin 3D Dual-Face Titanium Card -->
+            <div class="gw-wb-col gw-wb-center">
+              <div class="gw-hero-card-scene" id="heroCardScene">
+                <div class="gw-hero-card-shadow" id="heroCardShadow" aria-hidden="true"></div>
+                <div class="gw-hero-card" id="heroTiltCard" role="region" tabindex="0" aria-label="可拖拽旋转与翻转的 3D 钛金虚拟卡">
+                  <!-- FRONT FACE (True Multi-Plane Z-Layers) -->
+                  <div class="gw-hc-face gw-hc-front">
+                    <div class="gw-hero-card-foil" aria-hidden="true"></div>
+                    <div class="gw-hero-card-glare" aria-hidden="true"></div>
+                    <div class="gw-hero-card-edge" aria-hidden="true"></div>
+                    <div class="gw-hc-top">
+                      <span class="gw-hc-lock" id="heroCardLock">LOCKED · cursor.com</span>
+                      <strong class="gw-hc-amt" id="heroCardAmt">$22.00 USD</strong>
+                    </div>
+                    <div class="gw-hc-chip-row">
+                      <svg class="gw-hc-emv" viewBox="0 0 42 32" fill="none" aria-hidden="true">
+                        <defs>
+                          <linearGradient id="heroEmvGrad" x1="0" y1="0" x2="42" y2="32" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#F8FAFC" />
+                            <stop offset="50%" stop-color="#CBD5E1" />
+                            <stop offset="100%" stop-color="#94A3B8" />
+                          </linearGradient>
+                        </defs>
+                        <rect x="0.75" y="0.75" width="40.5" height="30.5" rx="5.2" fill="url(#heroEmvGrad)" stroke="rgba(255,255,255,0.75)" stroke-width="1"/>
+                        <path d="M13 1V31M29 1V31M1 11H13M1 21H13M29 11H41M29 21H41M13 16H29" stroke="#334155" stroke-width="1.05" stroke-opacity="0.78"/>
+                      </svg>
+                      <span class="gw-hc-tag" id="heroCardTag">72H · 0% RECHARGE</span>
+                    </div>
+                    <code class="gw-hc-pan" id="heroCardPan">4000 · 8420 · 1900 · 4821</code>
+                    <div class="gw-hc-foot">
+                      <div><span>EXP</span><code id="heroCardExp">12/29</code></div>
+                      <div><span>CVC</span><code id="heroCardCvc">842</code></div>
+                      <div><span>REUSE</span><code id="heroCardReuse">5–6 accts</code></div>
+                      <button type="button" class="gw-hc-flip-pill" id="heroCardFlipBtn">翻转 ↻</button>
+                    </div>
+                  </div>
+
+                  <!-- BACK FACE -->
+                  <div class="gw-hc-face gw-hc-back">
+                    <div class="gw-hero-card-foil" aria-hidden="true"></div>
+                    <div class="gw-hero-card-glare" aria-hidden="true"></div>
+                    <div class="gw-hero-card-edge" aria-hidden="true"></div>
+                    <div class="gw-hc-magstripe uv-card-magstripe" aria-hidden="true"></div>
+                    <div class="gw-hc-sig-row">
+                      <span class="gw-hc-sig-strip">AUTHORIZED VIRTUAL RAIL</span>
+                      <span class="gw-hc-cvc-badge"><span>CVC</span><code id="heroCardBackCvc">842</code></span>
+                    </div>
+                    <p class="gw-hc-back-note">单商户锁死校验 · 72h 零续充费 · 拖拽可自由 360° 检视</p>
+                    <div class="gw-hc-back-foot">
+                      <span class="gw-hc-back-tag">MERCHANT-LOCKED · 72H</span>
+                      <button type="button" class="gw-hc-flip-pill" id="heroCardFlipFrontBtn">正面 ↻</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <p class="gw-wb-caption">按住卡面可拖拽 3D 惯性旋转 · 单击翻转背面 · 点击左侧切换订单</p>
+            </div>
+
+            <!-- Right Rail: Reactive Zero-Watermark Buyer Delivery Preview -->
+            <div class="gw-wb-col gw-wb-right">
+              <div class="gw-wb-col-head">
+                <span class="gw-wb-label">买家零水印自提</span>
+                <code class="gw-wb-route" id="hwRedeemRoute">/r/rdm_demo_cursor</code>
+              </div>
+              <div class="gw-delivery-rows" id="heroDeliveryRows">
+                <div class="gw-deliv-row" data-step="0">
+                  <span>充前资格预检</span>
+                  <strong class="is-ok" id="hwDelivStep1">通过 · $0.00 预扣</strong>
+                </div>
+                <div class="gw-deliv-row" data-step="1">
+                  <span>履约交付模式</span>
+                  <strong id="hwDelivStep2">单商户锁卡 · 免交密码</strong>
+                </div>
+                <div class="gw-deliv-row" data-step="2">
+                  <span>生产白板隔离</span>
+                  <strong id="hwDelivStep3">0 品牌水印 · 4 语种</strong>
+                </div>
+              </div>
+              <a href="/r/rdm_demo_cursor_card72h" class="gw-inline-link" id="hwOpenVoucherLink">打开真实 Cursor 72h 核销券 →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         ACT 2: LIVE OFFLINE PREFLIGHT STUDIO (Attio 1px Architectural Grid)
+         ==================================================================== -->
+    <section class="gw-section gw-section-white" id="preflight-studio" aria-label="零扣款预检工坊">
+      <div class="gw-container">
+        <div class="gw-arch-grid">
+          <div class="gw-arch-cell gw-arch-intro" data-reveal="slide-left">
+            <h2 class="gw-h2" data-qa-text>先离线体检再放单，<span class="gw-ink-muted gw-block-line">废单零扣款</span></h2>
+            <p class="gw-body" data-qa-text>
+              下单回调与买家核销之间插入本地预检：自动拦下过期凭据、格式错误与已有生效订阅，健康后再触发履约，避免重复扣费与售后扯皮。
+            </p>
+
+            <dl class="gw-protocol-list">
+              <div class="gw-proto-row">
+                <dt>Dujiao-Next / 独角数卡</dt>
+                <dd>原始 Buffer HMAC 验签 + 幂等锁</dd>
+              </div>
+              <div class="gw-proto-row">
+                <dt>异次元 / ACG / ZCard</dt>
+                <dd>统一回调归一化，开箱直连</dd>
+              </div>
+              <div class="gw-proto-row">
+                <dt>Digiseller / Plati</dt>
+                <dd>自动签发 <code>?lang=ru</code> 零水印页</dd>
+              </div>
+              <div class="gw-proto-row">
+                <dt>续费边界透明</dt>
+                <dd>支持自动关续费与手动提醒分流</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="gw-arch-cell gw-arch-stage" data-reveal="slide-right">
+            <div class="gw-studio-bay">
+              <div class="gw-studio-top">
+                <div class="uv-radio-inputs gw-preset-bar" id="homePrePresets" role="tablist" aria-label="预检演练预设">
+                  <span class="uv-seg-thumb" aria-hidden="true"></span>
+                  <button type="button" class="uv-radio-btn is-active" data-pre-preset="chatgpt_ok">ChatGPT 正常放行</button>
+                  <button type="button" class="uv-radio-btn" data-pre-preset="claude_ok">Claude 会话校验</button>
+                  <button type="button" class="uv-radio-btn" data-pre-preset="active_conflict">已有订阅防重扣</button>
+                </div>
+              </div>
+
+              <div class="uv-input-ctrl gw-scan-wrap" id="homeScanWrap">
+                <textarea id="homePreInput" class="uv-input gw-textarea" rows="3" spellcheck="false" aria-label="买家脱敏凭据载荷">{"accessToken":"eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjE5MDAwMDAwMDB9.demo_sig","account":{"plan_type":"free"}}</textarea>
+                <span class="gw-scan-beam" aria-hidden="true"></span>
+                <span class="uv-input-beam" aria-hidden="true"></span>
+              </div>
+
+              <div class="gw-pre-actions">
+                <label class="gw-check-row">
+                  <input type="checkbox" class="uv-checkbox" id="homePreSimActive" />
+                  <span>模拟账号已有生效订阅（验证 $0.00 熔断）</span>
+                </label>
+                <button type="button" class="uv-btn-primary" id="homePreRunBtn">
+                  <span class="uv-label">运行体检 ($0)</span>
+                  <span class="uv-arrow-relay" aria-hidden="true">
+                    <svg viewBox="0 0 14 14" fill="none"><path d="M2.5 7H11.5M11.5 7L7.5 3M11.5 7L7.5 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <svg viewBox="0 0 14 14" fill="none"><path d="M2.5 7H11.5M11.5 7L7.5 3M11.5 7L7.5 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                </button>
+              </div>
+
+              <div class="gw-pre-ledger" id="homePreOutput" aria-live="polite">
+                <div class="gw-ledger-head">
+                  <strong class="gw-verdict is-pass" id="homePreVerdict">PREFLIGHT_PASSED</strong>
+                  <code id="homePreMeta">POST /api/preflight · 预扣费用: $0.00</code>
+                </div>
+                <ul class="gw-checks-ul" id="homePreChecks">
+                  <li>ChatGPT Session JSON 结构合法，已解析有效凭据</li>
+                  <li>当前账号无生效订阅冲突，可安全放行履约（$0.00 预扣）</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         ACT 3: FULL-BLEED OBSIDIAN HARDWARE STAGE (#131316)
+         ==================================================================== -->
+    <section class="gw-dark-band uv-dark-surface" id="card-hardware" aria-label="3D虚拟卡与成本分摊">
+      <div class="gw-container gw-dark-inner">
+        <div class="gw-dark-split">
+          <!-- Left: Interactive 3D Flippable Anodized Virtual Card -->
+          <div class="gw-card-column">
+            <div class="uv-radio-inputs gw-card-presets" id="homeCardPresets" role="tablist" aria-label="虚拟卡锁定商户">
+              <span class="uv-seg-thumb" aria-hidden="true"></span>
+              <button type="button" class="uv-radio-btn is-active" data-card-scene="cursor">cursor.com · 72h</button>
+              <button type="button" class="uv-radio-btn" data-card-scene="midjourney">midjourney.com</button>
+              <button type="button" class="uv-radio-btn" data-card-scene="openai">openai.com API</button>
+            </div>
+
+            <div class="gw-3d-stage">
+              <div class="gw-card-rim-aura" aria-hidden="true"></div>
+              <div class="px-3d-scene" id="homeCardScene">
+                <div class="px-3d-shadow" aria-hidden="true"></div>
+                <div class="px-3d-card" id="homeMetalCard" role="region" tabindex="0" aria-label="可拖拽旋转与翻转的 3D 钛金虚拟卡">
+                  <div class="px-card-face px-card-front">
+                    <div class="px-card-foil" aria-hidden="true"></div>
+                    <div class="px-card-glare" aria-hidden="true"></div>
+                    <div class="px-card-top">
+                      <span class="px-card-lock" id="homeCardLock">LOCKED · cursor.com</span>
+                      <strong class="px-card-amt" id="homeCardAmt">$22.00 (+10% FX)</strong>
+                    </div>
+                    <div class="px-card-chip-row">
+                      <svg class="px-card-emv" viewBox="0 0 42 32" fill="none" aria-hidden="true">
+                        <rect x="0.75" y="0.75" width="40.5" height="30.5" rx="5.2" fill="#E2E8F0" stroke="rgba(255,255,255,0.65)" stroke-width="1"/>
+                        <path d="M13 1V31M29 1V31M1 11H13M1 21H13M29 11H41M29 21H41M13 16H29" stroke="#475569" stroke-width="1.05" stroke-opacity="0.72"/>
+                      </svg>
+                      <span class="px-card-rail-tag">ZERO RECHARGE FEE · 72H</span>
+                    </div>
+                    <div class="px-card-pan-row">
+                      <code class="px-card-pan" id="homeCardPan">4000 · 8420 · 1900 · 4821</code>
+                    </div>
+                    <div class="px-card-foot">
+                      <div><span>EXP</span><code>12/29</code></div>
+                      <div><span>CVC</span><code>842</code></div>
+                      <div><span>REUSE</span><code>5–6 accts</code></div>
+                      <button type="button" class="px-card-flip-btn" id="homeCardFlipBack">背面规则 ↻</button>
+                    </div>
+                  </div>
+
+                  <div class="px-card-face px-card-back">
+                    <div class="px-card-foil" aria-hidden="true"></div>
+                    <div class="px-card-glare" aria-hidden="true"></div>
+                    <div class="px-card-magstripe uv-card-magstripe" aria-hidden="true"></div>
+                    <div class="px-card-sig-row">
+                      <span class="px-sig-strip">AUTHORIZED VIRTUAL RAIL</span>
+                      <span class="px-cvc-box"><span>CVC</span><code>842</code></span>
+                    </div>
+                    <div class="px-card-back-copy">
+                      <p>单商户锁死校验 · +10% 汇率税费缓冲余款自动退回余额</p>
+                      <p>72 小时内重复追充 0 手续费 · 1 张卡稳摊 5–6 个独立账号</p>
+                    </div>
+                    <div class="px-card-back-foot">
+                      <span class="px-back-tag">MERCHANT-LOCKED · 72H RECLAIM</span>
+                      <button type="button" class="px-card-flip-btn" id="homeCardFlipFront">返回正面 ↻</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <p class="gw-card-hint">按住卡片可拖拽 360° 惯性旋转，单击翻转背面规则</p>
+          </div>
+
+          <!-- Right: Clerk #212126 Dual-Bevel Hardware Amortization Panel -->
+          <div class="gw-hw-panel" id="homeHwPanel">
+            <h2 class="gw-h2-dark" data-qa-text>一张卡稳摊 5–6 号，开卡费直降 83%</h2>
+            <p class="gw-body-dark" data-qa-text>
+              不必一单开一张新卡：单张活卡 72 小时零手续费追充，开卡成本由 5–6 个同平台账号平摊，累计预存享更低开卡阶梯。
+            </p>
+
+            <div class="gw-calc-controls">
+              <div class="gw-calc-field">
+                <span class="gw-calc-lbl">同一张卡分摊账号数</span>
+                <div class="uv-radio-inputs" id="homeSeatTabs" role="tablist" aria-label="单卡分摊账号数">
+                  <span class="uv-seg-thumb" aria-hidden="true"></span>
+                  <button type="button" class="uv-radio-btn" data-seat="1">1 号</button>
+                  <button type="button" class="uv-radio-btn" data-seat="3">3 号</button>
+                  <button type="button" class="uv-radio-btn is-active" data-seat="5">5 号</button>
+                  <button type="button" class="uv-radio-btn" data-seat="6">6 号</button>
+                </div>
+              </div>
+              <div class="gw-calc-field">
+                <span class="gw-calc-lbl">商户开卡阶梯档位</span>
+                <div class="uv-radio-inputs" id="homeTierTabs" role="tablist" aria-label="商户开卡阶梯">
+                  <span class="uv-seg-thumb" aria-hidden="true"></span>
+                  <button type="button" class="uv-radio-btn is-active" data-tier="standard">标准 ($2.60)</button>
+                  <button type="button" class="uv-radio-btn" data-tier="tier8">Tier-8 ($1.10)</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="gw-metrics-row">
+              <div class="gw-metric-cell">
+                <span>单号均摊开卡费</span>
+                <strong id="homeAmortizedFee" class="gw-odometer" aria-live="polite">$0.52</strong>
+              </div>
+              <div class="gw-metric-cell">
+                <span>72h 二次追充费</span>
+                <strong>$0.00</strong>
+              </div>
+              <div class="gw-metric-cell">
+                <span>未用 FX 缓冲</span>
+                <strong class="gw-nowrap-metric">自动原路退</strong>
+              </div>
+            </div>
+
+            <div class="gw-env-switcher">
+              <div class="gw-switch-row">
+                <label class="uv-switch" aria-label="启用云端自动履约模式">
+                  <input type="checkbox" id="homeProviderSwitch" />
+                  <span class="uv-knob"></span>
+                </label>
+                <span class="gw-switch-text" id="homeProviderLabel">启用云端 72h 自动履约（当前：本地离线 manual）</span>
+              </div>
+
+              <div class="gw-env-bar">
+                <code id="homeEnvSnippet">FULFILLMENT_PROVIDER=manual · SEED_DEMO=true</code>
+                <button type="button" class="uv-copy" id="homeCopyEnvBtn" aria-label="复制环境变量配置">
+                  <span data-text-end="已复制!" data-text-initial="复制配置" class="uv-tooltip"></span>
+                  <svg class="uv-clipboard" viewBox="0 0 6.35 6.35" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M2.43.265c-.3 0-.548.236-.573.53h-.328a.74.74 0 0 0-.735.734v3.822a.74.74 0 0 0 .735.734H4.82a.74.74 0 0 0 .735-.734V1.529a.74.74 0 0 0-.735-.735h-.328a.58.58 0 0 0-.573-.53zm0 .529h1.49c.032 0 .049.017.049.049v.431c0 .032-.017.049-.049.049H2.43c-.032 0-.05-.017-.05-.049V.843c0-.032.018-.05.05-.05zm-.901.53h.328c.026.292.274.528.573.528h1.49a.58.58 0 0 0 .573-.529h.328a.2.2 0 0 1 .206.206v3.822a.2.2 0 0 1-.206.205H1.53a.2.2 0 0 1-.206-.205V1.529a.2.2 0 0 1 .206-.206z"/></svg>
+                  <svg class="uv-checkmark" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M9.707 19.121a.997.997 0 0 1-1.414 0l-5.646-5.647a1.5 1.5 0 0 1 0-2.121l.707-.707a1.5 1.5 0 0 1 2.121 0L9 14.171l9.525-9.525a1.5 1.5 0 0 1 2.121 0l.707.707a1.5 1.5 0 0 1 0 2.121z"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         ACT 4: LIVE DEMOS & 4-REPO OPEN-SOURCE LEDGER (Pure Gallery Grid)
+         ==================================================================== -->
+    <section class="gw-section gw-section-white gw-section-final" id="demos-and-repos" aria-label="开源矩阵与白板演示入口">
+      <div class="gw-container">
+        <div class="gw-arch-grid">
+          <div class="gw-arch-cell gw-arch-demos" data-reveal="pop">
+            <h2 class="gw-h2" data-qa-text>直接点开白板自提台实测</h2>
+            <p class="gw-body" data-qa-text>
+              本地 SQLite 沙盒已预置 5 组可重复体验凭证，覆盖 ChatGPT、Claude、Gemini、SuperGrok 与 72h 虚拟卡完整结账套件。
+            </p>
+
+            <div class="gw-demo-list">
+              <a class="gw-demo-row" href="/r/rdm_demo_chatgpt_direct">
+                <div>
+                  <strong>ChatGPT Plus 1 个月直充核销券</strong>
+                  <code>rdm_demo_chatgpt_direct</code>
+                </div>
+                <span class="gw-row-go">进入 →</span>
+              </a>
+              <a class="gw-demo-row" href="/r/rdm_demo_claude_manual">
+                <div>
+                  <strong>Claude Pro 免看代码 Cookie 自动提取</strong>
+                  <code>rdm_demo_claude_manual</code>
+                </div>
+                <span class="gw-row-go">进入 →</span>
+              </a>
+              <a class="gw-demo-row" href="/r/rdm_demo_gemini_pro">
+                <div>
+                  <strong>Gemini AI Pro 整段 Cookie 自动裁剪 ≤256KB</strong>
+                  <code>rdm_demo_gemini_pro</code>
+                </div>
+                <span class="gw-row-go">进入 →</span>
+              </a>
+              <a class="gw-demo-row" href="/r/rdm_demo_grok_super">
+                <div>
+                  <strong>SuperGrok sso 自动识别与旁路关续费</strong>
+                  <code>rdm_demo_grok_super</code>
+                </div>
+                <span class="gw-row-go">进入 →</span>
+              </a>
+              <a class="gw-demo-row" href="/r/rdm_demo_cursor_card72h">
+                <div>
+                  <strong>Cursor Pro 72h 虚拟卡 + 免税邮编 97201 结账包</strong>
+                  <code>rdm_demo_cursor_card72h</code>
+                </div>
+                <span class="gw-row-go">进入 →</span>
+              </a>
+            </div>
+
+            <form class="gw-inline-lookup" id="inlineLookupForm">
+              <div class="uv-input-ctrl">
+                <input type="text" class="uv-input" id="inlineTokenInput" value="rdm_demo_chatgpt_direct" placeholder="输入 rdm_... 凭证码" aria-label="输入兑换凭证码" required />
+                <span class="uv-input-beam" aria-hidden="true"></span>
+              </div>
+              <button type="submit" class="uv-btn-primary gw-lookup-go">
+                <span class="uv-label">前往核销</span>
+              </button>
+            </form>
+          </div>
+
+          <div class="gw-arch-cell gw-arch-repos" data-reveal="pop" style="--reveal-delay: 90ms">
+            <div class="gw-repos-head">
+              <h3 class="gw-h3">四仓库 MIT 开源生态与本地节点</h3>
+              <code class="gw-health-tag" id="homeHealthBadge">SQLite · offline_self_hosted</code>
+            </div>
+
+            <div class="gw-repo-list">
+              <div class="gw-repo-item">
+                <strong>ai-auto-recharge-faka-plugin</strong>
+                <span>发卡站插件 + 零水印自托管白板网关 + SQLite 状态机</span>
+              </div>
+              <div class="gw-repo-item">
+                <strong>ai-subscription-fulfillment-sdk</strong>
+                <span>Node / Python 双语言零依赖客户端，强制幂等键与 HMAC 验签</span>
+              </div>
+              <div class="gw-repo-item">
+                <strong>mcp-virtual-card-ai-topup</strong>
+                <span>标准 stdio MCP 工具集，直连直充协议与 72h 可追充虚拟卡</span>
+              </div>
+              <div class="gw-repo-item">
+                <strong>ai-subscription-card-matrix</strong>
+                <span>离线拒付码诊断 CLI 与 16 平台汇率税损缓冲规则库</span>
+              </div>
+            </div>
+
+            <div class="gw-utility-links">
+              <a href="/api/config" target="_blank" rel="noopener">查看 /api/config ↗</a>
+              <a href="/healthz" target="_blank" rel="noopener">查看 /healthz ↗</a>
+              <a href="/r/rdm_demo_cursor_card72h?skin=obsidian_vault">暗黑 Vault 皮肤预览 ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="gw-footer">
+    <div class="gw-container gw-footer-inner">
+      <span>MIT Open Source · Zero-Watermark Self-Hosted Redemption Gateway</span>
+      <code>SEED_DEMO=false 自动切换生产纯白板隔离模式</code>
+    </div>
+  </footer>
+
+  <!-- Native Top-Layer Lookup Dialog (Modern Web Guidance closedby="any" + JS fallback) -->
+  <dialog id="lookupDialog" class="gw-dialog" closedby="any" aria-labelledby="lookupDlgTitle">
+    <div class="gw-dialog-head">
+      <h2 id="lookupDlgTitle">直达买家白板核销页</h2>
+      <button type="button" class="gw-dlg-close" id="closeLookupBtn" aria-label="关闭窗口">✕</button>
+    </div>
+    <p class="gw-dlg-sub">输入单次核销码，立即进入零水印自提台（默认演示码已填入）：</p>
+    <form id="modalLookupForm" class="gw-dlg-form">
+      <div class="uv-input-ctrl">
+        <input type="text" class="uv-input" id="modalTokenInput" value="rdm_demo_cursor_card72h" required aria-label="凭证码" />
+        <span class="uv-input-beam" aria-hidden="true"></span>
+      </div>
+      <div class="gw-dlg-actions">
+        <button type="button" class="uv-btn-white" id="cancelLookupBtn">取消</button>
+        <button type="submit" class="uv-btn-primary">
+          <span class="uv-label">前往核销页</span>
+          <span class="uv-arrow-relay" aria-hidden="true">
+            <svg viewBox="0 0 14 14" fill="none"><path d="M2.5 7H11.5M11.5 7L7.5 3M11.5 7L7.5 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg viewBox="0 0 14 14" fill="none"><path d="M2.5 7H11.5M11.5 7L7.5 3M11.5 7L7.5 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/parallax.js" defer></script>
+</body>
+</html>

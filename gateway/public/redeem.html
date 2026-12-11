@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>自助核销中心</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230A0B0E'/%3E%3Cpath d='M7.5 12.5l3 3 6-6.5' fill='none' stroke='%23FFFFFF' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/uiverse-kit.css" />
+  <link rel="stylesheet" href="/redeem.css" />
+</head>
+<body class="rd-body" data-skin="pure_gallery">
+  <div class="rd-ambient-beam" aria-hidden="true"></div>
+  <div class="rd-micro-grain" aria-hidden="true"></div>
+
+  <!-- =====================================================================
+       64PX FULL-BLEED ARCHITECTURAL TOPBAR
+       ===================================================================== -->
+  <header class="rd-topbar">
+    <div class="rd-topbar-inner">
+      <div class="rd-topbar-left">
+        <a href="/" class="rd-brand-lockup" id="brandHomeLink" aria-label="自助核销首页">
+          <span class="rd-brand-mark" id="brandMark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <rect x="2.5" y="5" width="19" height="4.5" rx="1.2" stroke="currentColor" stroke-width="1.65" />
+              <rect x="2.5" y="14.5" width="19" height="4.5" rx="1.2" stroke="currentColor" stroke-width="1.65" />
+              <path d="M8 9.5V14.5M16 9.5V14.5" stroke="currentColor" stroke-width="1.65" />
+              <circle cx="12" cy="12" r="1.4" fill="currentColor" />
+            </svg>
+          </span>
+          <strong class="rd-brand-name" id="brandName">自助核销中心</strong>
+        </a>
+
+        <span class="rd-role-sep rd-sub-sep" aria-hidden="true"></span>
+        <span class="rd-brand-sub" id="brandSub">单次作用域凭证</span>
+      </div>
+
+      <div class="rd-topbar-right">
+        <a href="/" class="rd-back-showcase" id="backShowcaseLink">← 2.5D 展台</a>
+
+        <div class="rd-seg-track rd-skin-bar" id="rdSkinBar" role="radiogroup" aria-label="Theme skin">
+          <span class="rd-seg-pill" id="rdSkinPill" aria-hidden="true"></span>
+          <button type="button" class="rd-seg-btn is-active" role="radio" aria-checked="true" data-rd-skin="pure_gallery">Gallery</button>
+          <button type="button" class="rd-seg-btn" role="radio" aria-checked="false" data-rd-skin="swiss_ticket">Ticket</button>
+          <button type="button" class="rd-seg-btn" role="radio" aria-checked="false" data-rd-skin="obsidian_vault">Vault</button>
+        </div>
+
+        <div class="rd-seg-track rd-lang-bar" id="rdLangBar" role="radiogroup" aria-label="Language">
+          <span class="rd-seg-pill" id="rdLangPill" aria-hidden="true"></span>
+          <button type="button" class="rd-seg-btn is-active" role="radio" aria-checked="true" data-rd-lang="zh-CN">中文</button>
+          <button type="button" class="rd-seg-btn" role="radio" aria-checked="false" data-rd-lang="en">EN</button>
+          <button type="button" class="rd-seg-btn" role="radio" aria-checked="false" data-rd-lang="ru">RU</button>
+          <button type="button" class="rd-seg-btn" role="radio" aria-checked="false" data-rd-lang="es">ES</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Dedicated Demo-Only Switcher Sub-Ribbon (completely hidden when SEED_DEMO=false) -->
+  <nav class="rd-demo-ribbon" id="demoStrip" aria-label="演示凭证切换" hidden>
+    <div class="rd-demo-ribbon-inner">
+      <span class="rd-demo-ribbon-lbl" id="demoRibbonLbl">演示凭证</span>
+      <div class="rd-demo-pills" id="demoPillsRow" role="tablist" aria-label="演示核销模式">
+        <span class="rd-demo-indicator" id="rdDemoIndicator" aria-hidden="true"></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- =====================================================================
+       FULL-BLEED 52:48 ARCHITECTURAL DIPTYCH + UNIFIED FOOTER HORIZON
+       ===================================================================== -->
+  <main class="rd-diptych-frame">
+    <div class="rd-diptych">
+      <!-- LEFT WING (52% Full-Bleed #FAFAFB): Monograph + Sculpted Instrument -->
+      <aside class="rd-wing-stage" aria-label="凭证安全架构与实体预览">
+        <div class="rd-daylight-wash" aria-hidden="true"></div>
+        <div class="rd-darkroom-beam" aria-hidden="true"></div>
+
+        <div class="rd-mono-head">
+          <div class="rd-mono-kicker">
+            <span class="rd-led" id="monoLed" aria-hidden="true"></span>
+            <span id="monoKickerText">SINGLE-SCOPE PREFLIGHT RAIL</span>
+          </div>
+          <h1 class="rd-mono-title rd-silver-fade" id="skuTitle">正在加载核销凭证...</h1>
+          <p class="rd-mono-sub" id="skuSubtitle">正在向独立节点核验单次作用域权限与离线合规边界。</p>
+        </div>
+
+        <!-- Center Physical Instrument Stage -->
+        <div class="rd-artifact-stage" id="artifactStage">
+          <!-- Instrument A: Swiss Observatory Precision Verification Seal (direct_topup) -->
+          <div class="rd-dial-wrap" id="artifactDialWrap">
+            <div class="rd-dial-instrument" id="dialInstrument">
+              <svg class="rd-dial-svg" viewBox="0 0 360 360" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <defs>
+                  <linearGradient id="rdCubeTop" x1="180" y1="122" x2="180" y2="180" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="var(--dial-cube-top-a)" />
+                    <stop offset="100%" stop-color="var(--dial-cube-top-b)" />
+                  </linearGradient>
+                  <linearGradient id="rdCubeLeft" x1="130" y1="152" x2="180" y2="236" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="var(--dial-cube-left-a)" />
+                    <stop offset="100%" stop-color="var(--dial-cube-left-b)" />
+                  </linearGradient>
+                  <linearGradient id="rdCubeRight" x1="230" y1="152" x2="180" y2="236" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="var(--dial-cube-right-a)" />
+                    <stop offset="100%" stop-color="var(--dial-cube-right-b)" />
+                  </linearGradient>
+                  <radialGradient id="rdDialBezel" cx="50%" cy="32%" r="68%">
+                    <stop offset="0%" stop-color="var(--dial-bezel-a)" />
+                    <stop offset="68%" stop-color="var(--dial-bezel-b)" />
+                    <stop offset="100%" stop-color="var(--dial-bezel-c)" />
+                  </radialGradient>
+                  <radialGradient id="rdDialPlinth" cx="50%" cy="42%" r="58%">
+                    <stop offset="0%" stop-color="var(--dial-plate-center)" />
+                    <stop offset="72%" stop-color="var(--dial-plate-mid)" />
+                    <stop offset="100%" stop-color="var(--dial-plate-edge)" />
+                  </radialGradient>
+                  <radialGradient id="rdCubeShadow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="var(--dial-contact-shadow)" stop-opacity="0.32" />
+                    <stop offset="60%" stop-color="var(--dial-contact-shadow)" stop-opacity="0.11" />
+                    <stop offset="100%" stop-color="var(--dial-contact-shadow)" stop-opacity="0" />
+                  </radialGradient>
+                </defs>
+
+                <circle cx="180" cy="180" r="168" fill="url(#rdDialBezel)" stroke="var(--dial-ring-strong)" stroke-width="1" />
+                <circle cx="180" cy="180" r="154" fill="url(#rdDialPlinth)" stroke="var(--dial-ring-strong)" stroke-width="0.9" />
+                <circle cx="180" cy="180" r="139" stroke="var(--dial-ring-soft)" stroke-width="0.85" />
+
+                <g stroke="var(--dial-tick-major)" stroke-width="1.5" stroke-linecap="round">
+                  <line x1="180" y1="26" x2="180" y2="41" />
+                  <line x1="180" y1="319" x2="180" y2="334" />
+                  <line x1="26" y1="180" x2="41" y2="180" />
+                  <line x1="319" y1="180" x2="334" y2="180" />
+                </g>
+                <g stroke="var(--dial-tick-minor)" stroke-width="1.05" stroke-linecap="round">
+                  <line x1="257" y1="46.6" x2="250.5" y2="57.8" />
+                  <line x1="313.4" y1="103" x2="302.2" y2="109.5" />
+                  <line x1="313.4" y1="257" x2="302.2" y2="250.5" />
+                  <line x1="257" y1="313.4" x2="250.5" y2="302.2" />
+                  <line x1="103" y1="313.4" x2="109.5" y2="302.2" />
+                  <line x1="46.6" y1="257" x2="57.8" y2="250.5" />
+                  <line x1="46.6" y1="103" x2="57.8" y2="109.5" />
+                  <line x1="103" y1="46.6" x2="109.5" y2="57.8" />
+                </g>
+
+                <circle cx="180" cy="180" r="147" stroke="var(--dial-tick-minor)" stroke-width="5.2" stroke-dasharray="0.9 14.49" opacity="0.72" />
+
+                <g fill="var(--dial-label)" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="600" letter-spacing="1.2" text-anchor="middle">
+                  <text x="180" y="47">00</text>
+                  <text x="315" y="183">90</text>
+                  <text x="180" y="320">180</text>
+                  <text x="45" y="183">270</text>
+                </g>
+
+                <circle cx="180" cy="19" r="2.6" fill="var(--dial-accent)" />
+                <circle cx="341" cy="180" r="1.8" fill="var(--dial-tick-major)" opacity="0.7" />
+                <circle cx="180" cy="341" r="1.8" fill="var(--dial-tick-major)" opacity="0.7" />
+                <circle cx="19" cy="180" r="1.8" fill="var(--dial-tick-major)" opacity="0.7" />
+
+                <g class="rd-dial-ring-outer">
+                  <circle cx="180" cy="180" r="106" stroke="var(--dial-ring-strong)" stroke-width="1.15" stroke-dasharray="48 10 14 10 80 14" />
+                  <circle cx="180" cy="74" r="3.4" fill="var(--dial-node-fill)" stroke="var(--dial-accent)" stroke-width="1.65" />
+                  <circle cx="271.8" cy="233" r="2.8" fill="var(--dial-node-fill)" stroke="var(--dial-tick-major)" stroke-width="1.35" />
+                  <circle cx="88.2" cy="233" r="2.8" fill="var(--dial-node-fill)" stroke="var(--dial-tick-major)" stroke-width="1.35" />
+                </g>
+
+                <g class="rd-dial-ring-inner">
+                  <circle cx="180" cy="180" r="91" stroke="var(--dial-ring-soft)" stroke-width="1" stroke-dasharray="3.5 4.5" />
+                  <path d="M180 89 A91 91 0 0 1 258.8 134.5" stroke="var(--dial-accent)" stroke-width="1.9" stroke-linecap="round" opacity="0.92" />
+                  <path d="M180 271 A91 91 0 0 1 101.2 225.5" stroke="var(--dial-tick-major)" stroke-width="1.35" stroke-linecap="round" opacity="0.65" />
+                </g>
+
+                <g stroke="var(--dial-ring-soft)" stroke-width="0.85">
+                  <line x1="180" y1="69" x2="180" y2="112" />
+                  <line x1="180" y1="248" x2="180" y2="291" />
+                  <line x1="69" y1="180" x2="112" y2="180" />
+                  <line x1="248" y1="180" x2="291" y2="180" />
+                </g>
+
+                <ellipse cx="180" cy="244" rx="48" ry="13" fill="url(#rdCubeShadow)" />
+
+                <g class="rd-dial-cube">
+                  <polygon points="180,122 230,151 180,180 130,151" fill="url(#rdCubeTop)" stroke="var(--dial-cube-edge)" stroke-width="1.15" stroke-linejoin="round" />
+                  <polygon points="130,151 180,180 180,238 130,209" fill="url(#rdCubeLeft)" stroke="var(--dial-cube-edge)" stroke-width="1.15" stroke-linejoin="round" />
+                  <polygon points="230,151 180,180 180,238 230,209" fill="url(#rdCubeRight)" stroke="var(--dial-cube-edge)" stroke-width="1.15" stroke-linejoin="round" />
+                  <path d="M130 151L180 122L230 151" stroke="rgba(255,255,255,0.68)" stroke-width="1" stroke-linejoin="round" />
+                </g>
+              </svg>
+              <div class="rd-specular-dome" aria-hidden="true"></div>
+              <div class="rd-dial-pulse-ring" id="dialPulseRing" aria-hidden="true"></div>
+              <div class="rd-rim-guard" aria-hidden="true"></div>
+            </div>
+            <div class="rd-artifact-caption">
+              <span class="rd-caption-dot" id="captionDot" aria-hidden="true"></span>
+              <code class="rd-artifact-code" id="artifactCaption">PREFLIGHT SHIELD · $0.00 RISK GATE</code>
+            </div>
+          </div>
+
+          <!-- Instrument B: 3D Interactive Physical Anodized Card Instrument (virtual_card_72h) -->
+          <div class="rd-card-wrap" id="artifactCardWrap" hidden>
+            <div class="rd-card-scene" id="cardScene">
+              <div class="rd-card-floor-shadow" aria-hidden="true"></div>
+              <div class="rd-metal-card rd-card-3d" id="metalCard" role="region" tabindex="0" aria-label="交互式虚拟卡仪器（可移动光标 3D 俯仰并点击翻转背面）">
+                <!-- FRONT FACE -->
+                <div class="rd-card-face rd-card-front">
+                  <div class="rd-card-grain" aria-hidden="true"></div>
+                  <div class="rd-card-foil" aria-hidden="true"></div>
+                  <div class="rd-card-glare" aria-hidden="true"></div>
+                  <div class="rd-card-edge-light" aria-hidden="true"></div>
+
+                  <div class="rd-metal-top">
+                    <span class="rd-metal-lock" id="metalCardLock">LOCKED · cursor.com</span>
+                    <strong class="rd-metal-amount" id="metalCardAmount">$22.00 USD (+10% FX)</strong>
+                  </div>
+
+                  <div class="rd-card-chip-band">
+                    <svg class="rd-card-emv" viewBox="0 0 42 32" fill="none" aria-hidden="true">
+                      <defs>
+                        <linearGradient id="emvPlatinumGrad" x1="0" y1="0" x2="42" y2="32" gradientUnits="userSpaceOnUse">
+                          <stop offset="0%" stop-color="#F1F5F9" />
+                          <stop offset="50%" stop-color="#CBD5E1" />
+                          <stop offset="100%" stop-color="#94A3B8" />
+                        </linearGradient>
+                      </defs>
+                      <rect x="0.75" y="0.75" width="40.5" height="30.5" rx="5.2" fill="url(#emvPlatinumGrad)" stroke="rgba(255,255,255,0.65)" stroke-width="1"/>
+                      <path d="M13 1V31M29 1V31M1 11H13M1 21H13M29 11H41M29 21H41M13 16H29" stroke="#475569" stroke-width="1.05" stroke-opacity="0.72"/>
+                    </svg>
+                    <svg class="rd-card-nfc" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                      <path d="M5 13.5C7 11 7 7 5 4.5M8.5 15C11.3 11.5 11.3 6.5 8.5 3M12 16.5C15.6 12 15.6 6 12 1.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
+                    </svg>
+                  </div>
+
+                  <div class="rd-metal-pan-row">
+                    <code class="rd-metal-pan" id="metalCardPan" aria-label="4000 masked card number">4000 · •••• · •••• · ••••</code>
+                    <button type="button" class="uv-copy" id="metalCopyBtn" aria-label="复制卡号" hidden>
+                      <span data-text-end="Copied!" data-text-initial="Copy PAN" class="uv-tooltip"></span>
+                      <svg class="uv-clipboard" viewBox="0 0 6.35 6.35" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M2.43.265c-.3 0-.548.236-.573.53h-.328a.74.74 0 0 0-.735.734v3.822a.74.74 0 0 0 .735.734H4.82a.74.74 0 0 0 .735-.734V1.529a.74.74 0 0 0-.735-.735h-.328a.58.58 0 0 0-.573-.53zm0 .529h1.49c.032 0 .049.017.049.049v.431c0 .032-.017.049-.049.049H2.43c-.032 0-.05-.017-.05-.049V.843c0-.032.018-.05.05-.05zm-.901.53h.328c.026.292.274.528.573.528h1.49a.58.58 0 0 0 .573-.529h.328a.2.2 0 0 1 .206.206v3.822a.2.2 0 0 1-.206.205H1.53a.2.2 0 0 1-.206-.205V1.529a.2.2 0 0 1 .206-.206z"/></svg>
+                      <svg class="uv-checkmark" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M9.707 19.121a.997.997 0 0 1-1.414 0l-5.646-5.647a1.5 1.5 0 0 1 0-2.121l.707-.707a1.5 1.5 0 0 1 2.121 0L9 14.171l9.525-9.525a1.5 1.5 0 0 1 2.121 0l.707.707a1.5 1.5 0 0 1 0 2.121z"/></svg>
+                      <span id="metalCopyText" hidden>Copy Card</span>
+                    </button>
+                  </div>
+
+                  <div class="rd-metal-meta">
+                    <div class="rd-metal-kv">
+                      <span>EXP</span>
+                      <code id="metalCardExp">--/--</code>
+                    </div>
+                    <div class="rd-metal-kv">
+                      <span>CVC</span>
+                      <code id="metalCardCvc">---</code>
+                    </div>
+                    <div class="rd-metal-kv">
+                      <span id="metalCardReuseLabel">RECLAIM / REUSE</span>
+                      <code id="metalCardReuse">72h · 5–6 accounts</code>
+                    </div>
+                    <button type="button" class="rd-card-flip-btn" id="cardFlipToBackBtn" aria-label="翻转查看卡片背面安全码与规则">
+                      <span id="cardFlipFrontText">背面</span>
+                      <svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7A4.5 4.5 0 0 1 10.2 3.8M11.5 2V4.6H8.9M11.5 7A4.5 4.5 0 0 1 3.8 10.2M2.5 12V9.4H5.1" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- BACK FACE -->
+                <div class="rd-card-face rd-card-back">
+                  <div class="rd-card-grain" aria-hidden="true"></div>
+                  <div class="rd-card-foil" aria-hidden="true"></div>
+                  <div class="rd-card-glare" aria-hidden="true"></div>
+                  <div class="rd-card-edge-light" aria-hidden="true"></div>
+
+                  <div class="rd-card-magstripe uv-card-magstripe" aria-hidden="true"></div>
+
+                  <div class="rd-card-sig-band">
+                    <div class="rd-card-sig-strip">AUTHORIZED VIRTUAL RAIL</div>
+                    <div class="rd-card-cvc-box">
+                      <span>CVC</span>
+                      <code id="metalCardBackCvc">---</code>
+                    </div>
+                  </div>
+
+                  <div class="rd-card-back-rules">
+                    <p id="cardBackRule1">单商户锁死校验 · +10% 汇率缓冲自动退回余额</p>
+                    <p id="cardBackRule2">72 小时内重复追充 0 手续费 · 单卡稳分摊 5–6 个独立账号</p>
+                  </div>
+
+                  <div class="rd-card-back-foot">
+                    <span class="rd-card-back-tag" id="cardBackRailTag">MERCHANT-LOCKED · 72H RECLAIM</span>
+                    <button type="button" class="rd-card-flip-btn" id="cardFlipToFrontBtn" aria-label="翻转回卡片正面">
+                      <span id="cardFlipBackText">正面</span>
+                      <svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7A4.5 4.5 0 0 1 10.2 3.8M11.5 2V4.6H8.9M11.5 7A4.5 4.5 0 0 1 3.8 10.2M2.5 12V9.4H5.1" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="rd-artifact-caption">
+              <span class="rd-caption-dot" id="cardCaptionDot" aria-hidden="true"></span>
+              <code class="rd-artifact-code" id="cardArtifactCaption">MERCHANT-LOCKED · ZERO RECHARGE FEE</code>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- RIGHT WING (48% Full-Bleed #FFFFFF): Frameless Workbench -->
+      <section class="rd-wing-workbench" aria-label="自助核销操作台">
+        <!-- Top Seam Etched '+' Registration Crosshair -->
+        <span class="rd-crosshair rd-crosshair-top" aria-hidden="true"></span>
+
+        <div class="rd-workbench-scroll">
+          <div class="rd-workbench-inner">
+            <!-- Lookup Sheet (/redeem without token) -->
+            <section class="rd-pane" id="lookupSheet" hidden>
+              <div class="rd-status-hairline">
+                <div class="rd-status-wrap">
+                  <span class="rd-status-dot" aria-hidden="true"></span>
+                  <span class="rd-status-text">LOOKUP</span>
+                </div>
+                <code class="rd-voucher-code">rdm_*</code>
+              </div>
+              <h2 class="rd-wb-title" id="lookupTitle">输入您的兑换凭证</h2>
+              <p class="rd-wb-sub" id="lookupSub">仅校验单次核销权限，无需登录店铺账号，15 秒自助完成提取。</p>
+              <form id="lookupForm" class="rd-form">
+                <label class="rd-label" for="lookupInput" id="lookupLabel">兑换码 / 链接凭证</label>
+                <input id="lookupInput" class="rd-input" type="text" placeholder="rdm_demo_chatgpt_direct" required />
+                <div class="rd-actions-row">
+                  <button type="submit" class="uv-btn-primary" id="lookupSubmitBtn">
+                    <span class="uv-label" id="lookupBtnText">查询核销券</span>
+                    <span class="uv-arrow-relay" aria-hidden="true">
+                      <svg viewBox="0 0 14 14" fill="none"><path d="M2.5 7H11.5M11.5 7L7.5 3M11.5 7L7.5 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      <svg viewBox="0 0 14 14" fill="none"><path d="M2.5 7H11.5M11.5 7L7.5 3M11.5 7L7.5 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </span>
+                  </button>
+                </div>
+              </form>
+            </section>
+
+            <!-- Active Redemption Workbench (/r/:token) -->
+            <section class="rd-pane" id="redeemSheet" hidden>
+              <div class="rd-status-hairline">
+                <div class="rd-status-wrap">
+                  <span class="rd-status-dot" id="statusDot" aria-hidden="true"></span>
+                  <span class="rd-status-text" id="statusText">ISSUED</span>
+                </div>
+                <code class="rd-voucher-code" id="voucherCode">...</code>
+              </div>
+
+              <h2 class="rd-wb-title" id="actionHeading">安全核销提取</h2>
+              <p class="rd-wb-sub" id="actionSub">核验通过后立即触发本地交付，高权限密钥全程不出服务端。</p>
+
+              <!-- Honest Platform Boundary Alert (auto_cancel_renewal_supported === false) -->
+              <div class="rd-hairline-alert rd-alert-warn" id="manualCancelBanner" hidden>
+                <strong id="manualCancelStrong">续费边界提醒</strong>
+                <p id="manualCancelDesc">当前订阅平台不支持自动关闭次月续费，激活成功后请在官方账单设置内手动取消续费。</p>
+              </div>
+
+              <!-- Mobile Desktop-Handoff Banner (shown on narrow/mobile screens for direct_topup) -->
+              <div class="rd-mobile-handoff" id="mobileHandoffBanner" hidden>
+                <div class="rd-mobile-handoff-copy">
+                  <strong id="mobileHandoffTitle">手机浏览器暂不支持一键导出账号凭证</strong>
+                  <p id="mobileHandoffDesc">无需交出账号密码，仅需在电脑浏览器登录一次并粘贴导出内容。点下方按钮把本页链接发到电脑即可。</p>
+                </div>
+                <button type="button" class="rd-mini-copy-btn" id="copyDesktopLinkBtn">复制链接发到电脑</button>
+              </div>
+
+              <!-- Per-Protocol Foolproof 3-Step Novice Guide -->
+              <div class="rd-proto-guide" id="protocolQuickGuide" hidden>
+                <div class="rd-proto-guide-head">
+                  <span class="rd-proto-guide-title" id="protoGuideTitle">3 步完成准备（无需密码）</span>
+                  <a class="rd-proto-open-btn" id="protoShortcutLink" href="https://chatgpt.com/api/auth/session" target="_blank" rel="noopener noreferrer" hidden>打开一键获取页 ↗</a>
+                </div>
+                <ol class="rd-proto-steps" id="protoStepsList"></ol>
+                <div class="rd-proto-note" id="protoExtraNote" hidden></div>
+                <details class="rd-proto-fallback" id="protoFallbackDetails">
+                  <summary id="protoFallbackSummary">不想装插件？点此看无插件备用方法</summary>
+                  <p id="protoFallbackBody"></p>
+                </details>
+              </div>
+
+              <!-- Direct Top-Up Credential Input -->
+              <div id="directInputArea" class="rd-form" hidden>
+                <div class="rd-label-row">
+                  <label class="rd-label" for="credTextarea">
+                    <span id="credLabelLead">粘贴获取到的内容</span> · <code id="credHintText">自动识别提取</code>
+                  </label>
+                  <div class="rd-inline-tools">
+                    <button type="button" class="rd-link-btn" id="fillSampleBtn">填入安全示例</button>
+                    <button type="button" class="rd-link-btn" id="openGuideBtn">详细图文步骤</button>
+                  </div>
+                </div>
+
+                <textarea id="credTextarea" class="rd-input rd-textarea" rows="4" spellcheck="false" placeholder='粘贴 Cookie-Editor 导出的全部 JSON 或会话内容...'></textarea>
+                <div class="rd-detect-badge" id="credDetectBadge" hidden></div>
+
+                <label class="rd-check-row">
+                  <input type="checkbox" class="uv-checkbox" id="simAlreadyActive" />
+                  <span id="simCheckLabel">演练：模拟已有生效订阅，验证 $0.00 离线预检拦截</span>
+                </label>
+              </div>
+
+              <!-- Hairline Policy Ledger (for 72h Virtual Card vouchers) -->
+              <div id="cardPolicyArea" class="rd-policy-list" hidden>
+                <div class="rd-policy-row">
+                  <span class="rd-policy-k" id="polDomainK">锁定使用商户</span>
+                  <strong class="rd-policy-v" id="polDomainV">cursor.com</strong>
+                </div>
+                <div class="rd-policy-row">
+                  <span class="rd-policy-k" id="polBufferK">汇率与税费缓冲</span>
+                  <strong class="rd-policy-v" id="polBufferV">+10% ($22 cap)</strong>
+                </div>
+                <div class="rd-policy-row">
+                  <span class="rd-policy-k" id="polReuseK">单卡复用配额</span>
+                  <strong class="rd-policy-v" id="polReuseV">0 续充费 · 稳刷 5–6 号</strong>
+                </div>
+              </div>
+
+              <!-- Primary Action Row (Stationary Anchor — Zero CLS! Powered by Uiverse MIT) -->
+              <div class="rd-actions-row">
+                <button type="button" class="uv-btn-white" id="preflightBtn" hidden>
+                  <span class="uv-outer"><span class="uv-inner"><span id="preflightBtnText">离线体检 ($0)</span></span></span>
+                </button>
+                <button type="button" class="uv-btn-primary" id="redeemBtn">
+                  <span class="uv-label" id="redeemBtnText">立即自助核销提取</span>
+                  <span class="uv-arrow-relay" aria-hidden="true">
+                    <svg viewBox="0 0 14 14" fill="none"><path d="M2.5 7H11.5M11.5 7L7.5 3M11.5 7L7.5 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <svg viewBox="0 0 14 14" fill="none"><path d="M2.5 7H11.5M11.5 7L7.5 3M11.5 7L7.5 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                  <span class="rd-spinner uv-loader" aria-hidden="true" hidden>
+                    <svg viewBox="0 0 80 80"><circle r="32" cy="40" cx="40"></circle></svg>
+                  </span>
+                </button>
+              </div>
+
+              <!-- Feedback Stack Anchored Below Actions Row (Eliminates Click CLS) -->
+              <div class="rd-feedback-slot" id="feedbackSlot">
+                <div class="rd-preflight-box" id="preflightBox" hidden>
+                  <div class="rd-preflight-head">
+                    <strong id="preflightTitle">离线合规预检结果</strong>
+                    <span class="rd-preflight-deduct" id="preflightDeduct">balance_deducted: $0.00</span>
+                  </div>
+                  <ul class="rd-checks-list" id="preflightChecksList"></ul>
+                </div>
+
+                <div class="rd-hairline-alert rd-alert-err" id="errorBox" hidden></div>
+
+                <div class="rd-result-panel" id="resultPanel" hidden></div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <!-- UNIFIED BOTTOM HORIZON BAR (Desktop: 52:48 Spec Rail + Footer | Mobile: Single Document Footer) -->
+      <footer class="rd-bottom-bar" aria-label="凭证安全保障与售后说明">
+        <span class="rd-crosshair rd-crosshair-bottom" aria-hidden="true"></span>
+        <dl class="rd-spec-rail">
+          <div class="rd-spec-item">
+            <dt class="rd-spec-val" id="spec1Val">$0.00</dt>
+            <dd class="rd-spec-desc" id="spec1Desc">已订阅账号拦截不扣费</dd>
+          </div>
+          <div class="rd-spec-item">
+            <dt class="rd-spec-val" id="spec2Val">NO PASSWORD</dt>
+            <dd class="rd-spec-desc" id="spec2Desc">免交主密码，单笔有效</dd>
+          </div>
+          <div class="rd-spec-item">
+            <dt class="rd-spec-val" id="spec3Val">AUTO CANCEL</dt>
+            <dd class="rd-spec-desc" id="spec3Desc">旁路自动关闭次月续费</dd>
+          </div>
+        </dl>
+
+        <div class="rd-footer-rail">
+          <span id="supportLabel">7×24 商户售后支持</span>
+          <span id="expiryLabel">单次作用域凭证 · 本地脱敏校验</span>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <!-- Native Top-Layer Modal: Dynamic Single-Protocol Extraction Guide -->
+  <dialog id="credGuideDialog" class="rd-dialog" closedby="any" aria-labelledby="credGuideTitle">
+    <div class="rd-dialog-head">
+      <h2 id="credGuideTitle">如何 10 秒安全获取充值凭据</h2>
+      <button type="button" class="rd-dialog-close" id="closeGuideBtn" aria-label="关闭">×</button>
+    </div>
+    <p class="rd-dialog-sub" id="credGuideSub">全程无需向任何人交出账号登录密码或二次验证码，单次凭证仅用于当笔开通或续费。</p>
+    <div class="rd-guide-steps" id="credGuideDynamicSteps"></div>
+  </dialog>
+
+  <script src="/redeem.js" defer></script>
+</body>
+</html>

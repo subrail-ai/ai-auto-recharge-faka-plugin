@@ -1,0 +1,745 @@
+/* =========================================================================
+   SubRail Precision Optical Control Kit
+   Cross-pollinated Attio @property Dome Optics x Clerk Satin Bevels x
+   ElevenLabs 0.5px Micro-Rings + Curated MIT Micro-Interactions (uiverse-io/galaxy)
+   ========================================================================= */
+
+@property --btn-sheen {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+
+/* 1. PRIMARY SATIN OBSIDIAN CTA (Monochrome Dome Sheen + Clerk Dual-Arrow Relay) */
+.uv-btn-primary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 18px;
+  border-radius: 9px;
+  border: 0;
+  background:
+    radial-gradient(68% 120% at 50% -18%, rgba(255, 255, 255, var(--btn-sheen)) 0%, transparent 72%),
+    linear-gradient(180deg, #24262c 0%, #111216 100%);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 550;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  cursor: pointer;
+  overflow: hidden;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow:
+    0 0 0 0.5px rgba(10, 11, 14, 0.92),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.55),
+    0 1px 2px rgba(10, 11, 14, 0.24),
+    0 6px 16px -4px rgba(10, 11, 14, 0.20);
+  transition:
+    --btn-sheen 280ms cubic-bezier(0.2, 0, 0, 1),
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Top centered 1px silver catch-light hairline */
+.uv-btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 16%;
+  right: 16%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.uv-btn-primary .uv-bloom,
+.uv-btn-primary .uv-gradient-lip {
+  display: none;
+}
+
+.uv-btn-primary .uv-label {
+  position: relative;
+  z-index: 2;
+}
+
+.uv-btn-primary svg {
+  position: relative;
+  z-index: 2;
+  flex-shrink: 0;
+  transition: transform 280ms cubic-bezier(0.4, 0.36, 0, 1);
+}
+
+.uv-arrow-relay {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  overflow: hidden;
+  flex-shrink: 0;
+  z-index: 2;
+}
+
+.uv-arrow-relay svg {
+  position: absolute;
+  inset: 0;
+  width: 14px;
+  height: 14px;
+  transition:
+    transform 300ms cubic-bezier(0.4, 0.36, 0, 1),
+    opacity 220ms ease;
+}
+
+.uv-arrow-relay svg:last-child {
+  transform: translateX(-14px);
+  opacity: 0;
+}
+
+.uv-btn-primary:hover {
+  --btn-sheen: 26%;
+  background:
+    radial-gradient(75% 130% at 50% -18%, rgba(255, 255, 255, 0.22) 0%, transparent 70%),
+    linear-gradient(180deg, #31343d 0%, #16181e 100%);
+  transform: translateY(-1px);
+  box-shadow:
+    0 0 0 0.5px rgba(10, 11, 14, 0.96),
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.45),
+    0 3px 8px rgba(10, 11, 14, 0.24),
+    0 12px 24px -6px rgba(10, 11, 14, 0.28);
+  transition:
+    --btn-sheen 50ms ease-out,
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.uv-btn-primary:hover > svg,
+.uv-btn-primary:hover .uv-arrow-relay svg:first-child {
+  transform: translateX(3px);
+  opacity: 1;
+}
+
+.uv-arrow-relay svg:last-child {
+  display: none;
+}
+
+.uv-btn-primary:active {
+  background: linear-gradient(180deg, #14161b 0%, #090a0d 100%);
+  transform: translateY(1.5px) scale(0.982);
+  box-shadow:
+    0 0 0 0.5px rgba(10, 11, 14, 0.98),
+    inset 0 2px 3px rgba(0, 0, 0, 0.58),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition-duration: 50ms;
+}
+
+.uv-btn-primary.is-settled {
+  background: linear-gradient(180deg, #163a35 0%, #0d2724 100%);
+  color: #ffffff;
+  box-shadow:
+    0 0 0 0.5px rgba(11, 102, 95, 0.8),
+    inset 0 1px 0 rgba(52, 211, 153, 0.28),
+    0 2px 8px rgba(11, 102, 95, 0.16);
+}
+
+body[data-skin="obsidian_vault"] .uv-btn-primary.is-settled,
+.uv-dark-surface .uv-btn-primary.is-settled {
+  background: linear-gradient(180deg, #106d62 0%, #0b4f47 100%);
+  color: #ffffff;
+  box-shadow:
+    0 0 0 0.5px rgba(52, 211, 153, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 6px 18px -4px rgba(16, 185, 129, 0.30);
+}
+
+body[data-skin="obsidian_vault"] .uv-btn-primary.is-settled:hover {
+  background: linear-gradient(180deg, #127d70 0%, #0d5c53 100%);
+  color: #ffffff;
+}
+
+.uv-btn-primary:disabled {
+  opacity: 0.6;
+  cursor: wait;
+  transform: none;
+}
+
+/* Vault Dark-Skin Clean Matte-Platinum Primary CTA (Zero 2012 Glossy Bevel) */
+body[data-skin="obsidian_vault"] .uv-btn-primary,
+.uv-dark-surface .uv-btn-primary {
+  background:
+    radial-gradient(65% 110% at 50% -10%, rgba(255, 255, 255, 0.95) 0%, transparent 70%),
+    linear-gradient(180deg, #ffffff 0%, #f1f3f6 100%);
+  color: #0a0b0e;
+  box-shadow:
+    0 0 0 0.5px rgba(255, 255, 255, 0.72),
+    inset 0 1px 0 #ffffff,
+    inset 0 -1px 0 rgba(15, 23, 42, 0.08),
+    0 2px 6px rgba(0, 0, 0, 0.45),
+    0 10px 24px -8px rgba(0, 0, 0, 0.60);
+}
+
+body[data-skin="obsidian_vault"] .uv-btn-primary::before,
+.uv-dark-surface .uv-btn-primary::before {
+  display: none;
+}
+
+body[data-skin="obsidian_vault"] .uv-btn-primary:hover,
+.uv-dark-surface .uv-btn-primary:hover {
+  background: linear-gradient(180deg, #ffffff 0%, #e8ecf2 100%);
+  box-shadow:
+    0 0 0 0.5px #ffffff,
+    inset 0 1px 0 #ffffff,
+    0 4px 12px rgba(0, 0, 0, 0.50),
+    0 14px 28px -8px rgba(255, 255, 255, 0.10);
+}
+
+/* 2. SECONDARY PURE GALLERY WHITE CTA (ElevenLabs 0.5px Micro-Ring + Clerk Cool Shadow) */
+.uv-btn-white {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 15px;
+  border-radius: 9px;
+  border: 0;
+  appearance: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 550;
+  font-size: 13.5px;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  color: #0a0b0e;
+  text-decoration: none;
+  white-space: nowrap;
+  background: linear-gradient(180deg, #ffffff 0%, #f8f9fb 100%);
+  box-shadow:
+    0 0 0 0.5px rgba(15, 23, 42, 0.16),
+    inset 0 1px 0 #ffffff,
+    inset 0 -1.5px 0 rgba(15, 23, 42, 0.06),
+    0 1px 2px rgba(34, 42, 53, 0.06),
+    0 3px 8px -2px rgba(34, 42, 53, 0.05);
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    background 160ms ease;
+}
+
+.uv-btn-white .uv-outer,
+.uv-btn-white .uv-inner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+  min-height: 0;
+  color: inherit;
+  text-shadow: none;
+}
+
+.uv-btn-white:hover {
+  transform: translateY(-1px);
+  background: linear-gradient(180deg, #ffffff 0%, #f1f4f8 100%);
+  box-shadow:
+    0 0 0 0.5px rgba(15, 23, 42, 0.25),
+    inset 0 1px 0 #ffffff,
+    inset 0 -1.5px 0 rgba(15, 23, 42, 0.08),
+    0 2px 5px rgba(34, 42, 53, 0.09),
+    0 8px 16px -4px rgba(34, 42, 53, 0.08);
+}
+
+.uv-btn-white:active {
+  transform: translateY(1px) scale(0.985);
+  background: linear-gradient(180deg, #f3f5f8 0%, #eef1f6 100%);
+  box-shadow:
+    0 0 0 0.5px rgba(15, 23, 42, 0.22),
+    inset 0 1.5px 2px rgba(15, 23, 42, 0.08);
+  transition-duration: 55ms;
+}
+
+body[data-skin="obsidian_vault"] .uv-btn-white,
+.uv-dark-surface .uv-btn-white {
+  background: linear-gradient(180deg, #272930 0%, #1d1f25 100%);
+  color: #f4f5f7;
+  box-shadow:
+    0 0 0 0.5px rgba(255, 255, 255, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.45),
+    0 2px 6px rgba(0, 0, 0, 0.40);
+}
+
+body[data-skin="obsidian_vault"] .uv-btn-white:hover,
+.uv-dark-surface .uv-btn-white:hover {
+  background: linear-gradient(180deg, #31343d 0%, #24262e 100%);
+  box-shadow:
+    0 0 0 0.5px rgba(255, 255, 255, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 4px 12px rgba(0, 0, 0, 0.52);
+}
+
+/* 3. ANIMATED COPY->CHECK BUTTON (MIT Galahhad_kind-cheetah-52) */
+.uv-copy {
+  --uv-cp-bg: rgba(255, 255, 255, 0.10);
+  --uv-cp-hover: rgba(255, 255, 255, 0.20);
+  --uv-cp-color: #e2e8f0;
+  --uv-cp-ok: #34d399;
+  --uv-tip-bg: #111216;
+  --uv-tip-fg: #ffffff;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 8px;
+  border: 0.5px solid rgba(255, 255, 255, 0.18);
+  background: var(--uv-cp-bg);
+  color: var(--uv-cp-color);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 180ms ease, border-color 180ms ease, transform 70ms ease;
+}
+
+.uv-copy.uv-copy-light {
+  --uv-cp-bg: #ffffff;
+  --uv-cp-hover: #f4f5f7;
+  --uv-cp-color: #334155;
+  --uv-cp-ok: #0b665f;
+  border-color: rgba(15, 23, 42, 0.14);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+}
+
+.uv-copy:hover {
+  background: var(--uv-cp-hover);
+  border-color: rgba(255, 255, 255, 0.34);
+  color: #ffffff;
+}
+
+.uv-copy.uv-copy-light:hover {
+  border-color: rgba(15, 23, 42, 0.24);
+  color: #0a0b0e;
+}
+
+.uv-copy:active {
+  transform: scale(0.94);
+}
+
+.uv-copy svg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  transition: opacity 180ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.uv-copy .uv-checkmark {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.6);
+  color: var(--uv-cp-ok);
+}
+
+.uv-copy.is-copied .uv-clipboard {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.6);
+}
+
+.uv-copy.is-copied .uv-checkmark {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.uv-copy .uv-tooltip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 9px);
+  transform: translateX(-50%) translateY(4px);
+  opacity: 0;
+  visibility: hidden;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--uv-tip-bg);
+  color: var(--uv-tip-fg);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+  border: 0.5px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 6px 16px rgba(10, 11, 14, 0.36);
+  transition: opacity 180ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1), visibility 180ms;
+  z-index: 30;
+}
+
+.uv-copy .uv-tooltip::before {
+  content: attr(data-text-initial);
+}
+
+.uv-copy.is-copied .uv-tooltip::before {
+  content: attr(data-text-end);
+}
+
+.uv-copy:hover .uv-tooltip,
+.uv-copy.is-copied .uv-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* 4. RECESSED SEGMENTED TRACK WITH CONTINUOUS SPRING PILL */
+.uv-radio-inputs {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 9px;
+  background: #f1f3f6;
+  box-shadow:
+    inset 0 1px 2px rgba(15, 23, 42, 0.08),
+    inset 0 0 0 0.5px rgba(15, 23, 42, 0.09);
+  font-size: 13px;
+  user-select: none;
+}
+
+.uv-radio-inputs .uv-seg-thumb {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 0;
+  width: 0;
+  border-radius: 6.5px;
+  background: #ffffff;
+  box-shadow:
+    0 0 0 0.5px rgba(15, 23, 42, 0.08),
+    0 1px 2px rgba(15, 23, 42, 0.08),
+    0 2px 5px rgba(15, 23, 42, 0.05);
+  pointer-events: none;
+  z-index: 0;
+  will-change: transform, width;
+}
+
+.uv-radio-inputs .uv-radio-btn {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 auto;
+  min-height: 32px;
+  padding: 5px 12px;
+  border: 0;
+  border-radius: 6.5px;
+  background: transparent;
+  color: #525866;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 160ms ease;
+}
+
+.uv-radio-inputs .uv-radio-btn:hover {
+  color: #0a0b0e;
+}
+
+.uv-radio-inputs .uv-radio-btn.is-active {
+  color: #0a0b0e;
+  text-shadow: 0 0 0.35px currentColor;
+}
+
+/* Fallback when no JS thumb element is present */
+.uv-radio-inputs:not(:has(.uv-seg-thumb)) .uv-radio-btn.is-active {
+  background: #ffffff;
+  box-shadow:
+    0 0 0 0.5px rgba(15, 23, 42, 0.08),
+    0 1px 3px rgba(15, 23, 42, 0.09);
+}
+
+.uv-dark-surface .uv-radio-inputs {
+  background: #141519;
+  box-shadow:
+    inset 0 1px 2.5px rgba(0, 0, 0, 0.65),
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.09);
+}
+
+.uv-dark-surface .uv-radio-inputs .uv-seg-thumb {
+  background: #2b2d36;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+.uv-dark-surface .uv-radio-inputs .uv-radio-btn {
+  color: #b4bccb;
+}
+
+.uv-dark-surface .uv-radio-inputs .uv-radio-btn:hover,
+.uv-dark-surface .uv-radio-inputs .uv-radio-btn.is-active {
+  color: #f8fafc;
+}
+
+.uv-dark-surface .uv-radio-inputs:not(:has(.uv-seg-thumb)) .uv-radio-btn.is-active {
+  background: #2b2d36;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+/* 5. SCULPTED TACTILE TOGGLE SWITCH (MIT Yaya12085_bright-dolphin-91 refined) */
+.uv-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 48px;
+  height: 26px;
+  border-radius: 999px;
+  cursor: pointer;
+  flex-shrink: 0;
+  background: #d8dde6;
+  box-shadow:
+    inset 0 1.5px 3px rgba(15, 23, 42, 0.20),
+    0 0 0 0.5px rgba(15, 23, 42, 0.10);
+  transition: background-color 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease;
+}
+
+.uv-dark-surface .uv-switch {
+  background: #2a2d36;
+  box-shadow:
+    inset 0 1.5px 3px rgba(0, 0, 0, 0.55),
+    0 0 0 0.5px rgba(255, 255, 255, 0.12);
+}
+
+.uv-switch input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.uv-switch .uv-knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #ffffff 0%, #e8ecf2 100%);
+  box-shadow:
+    0 1px 3px rgba(10, 11, 14, 0.32),
+    inset 0 1px 0 #ffffff;
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.uv-switch:has(input:checked) {
+  background: #1d4ed8;
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.25),
+    0 0 0 0.5px rgba(29, 78, 216, 0.6);
+}
+
+.uv-switch:has(input:checked) .uv-knob {
+  transform: translateX(22px);
+}
+
+.uv-switch:has(input:focus-visible) {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+
+/* 6. RIPPLE CHECKMARK CHECKBOX (MIT Galahhad_sweet-ape-100) */
+.uv-checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 17px;
+  height: 17px;
+  border-radius: 5px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  position: relative;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: inset 0 1px 1.5px rgba(15, 23, 42, 0.06);
+  transition: background-color 180ms ease, border-color 180ms ease, box-shadow 220ms ease;
+}
+
+.uv-checkbox:hover {
+  border-color: #64748b;
+}
+
+.uv-checkbox::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 5px;
+  width: 4.5px;
+  height: 8.5px;
+  border: solid #ffffff;
+  border-width: 0 1.8px 1.8px 0;
+  transform: rotate(45deg) scale(0);
+  opacity: 0;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), opacity 140ms ease;
+}
+
+.uv-checkbox:checked {
+  background: #0a0b0e;
+  border-color: #0a0b0e;
+  box-shadow: 0 0 0 3px rgba(10, 11, 14, 0.10);
+}
+
+.uv-checkbox:checked::after {
+  transform: rotate(45deg) scale(1);
+  opacity: 1;
+}
+
+body[data-skin="obsidian_vault"] .uv-checkbox {
+  background: #14161c;
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+body[data-skin="obsidian_vault"] .uv-checkbox:checked {
+  background: #f8fafc;
+  border-color: #f8fafc;
+}
+
+body[data-skin="obsidian_vault"] .uv-checkbox:checked::after {
+  border-color: #0a0b0e;
+}
+
+/* 7. LUMINOUS FOCUS-BEAM INPUT (MIT adamgiebl_hot-cat-14) */
+.uv-input-ctrl {
+  position: relative;
+  width: 100%;
+}
+
+.uv-input-ctrl .uv-input {
+  width: 100%;
+  font-family: 'JetBrains Mono', 'Noto Sans SC', monospace;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #0a0b0e;
+  background: #ffffff;
+  border: 0;
+  border-radius: 9px;
+  padding: 11px 13px;
+  outline: none;
+  box-shadow:
+    inset 0 1px 2px rgba(15, 23, 42, 0.06),
+    0 0 0 0.5px rgba(15, 23, 42, 0.16);
+  transition: box-shadow 200ms ease, background-color 180ms ease;
+}
+
+.uv-input-ctrl .uv-input:focus {
+  box-shadow:
+    inset 0 1px 2px rgba(15, 23, 42, 0.04),
+    0 0 0 1px rgba(29, 78, 216, 0.55),
+    0 0 0 3.5px rgba(29, 78, 216, 0.10);
+}
+
+.uv-input-ctrl .uv-input-beam {
+  position: absolute;
+  left: 9px;
+  right: 9px;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #1d4ed8 0%, #60a5fa 100%);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.uv-input-ctrl .uv-input:focus ~ .uv-input-beam {
+  transform: scaleX(1);
+}
+
+body[data-skin="obsidian_vault"] .uv-input-ctrl .uv-input {
+  background: #0d0f14;
+  color: #f4f5f7;
+  box-shadow:
+    inset 0 1px 2.5px rgba(0, 0, 0, 0.55),
+    0 0 0 0.5px rgba(255, 255, 255, 0.16);
+}
+
+/* 8. GEOMETRIC PRECISION LOADER (MIT mobinkakei_proud-ladybug-46) */
+.uv-loader {
+  --uv-path: #0a0b0e;
+  --uv-dot: #1d4ed8;
+  width: 18px;
+  height: 18px;
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.uv-loader::before {
+  content: '';
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  position: absolute;
+  background: var(--uv-dot);
+  top: 50%;
+  left: 50%;
+  margin: -2px 0 0 -2px;
+  animation: uvDotPulse 1.4s ease-in-out infinite;
+}
+
+.uv-loader svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  animation: uvSpin 1.1s linear infinite;
+}
+
+.uv-loader svg circle {
+  fill: none;
+  stroke: var(--uv-path);
+  stroke-width: 8px;
+  stroke-linecap: round;
+  stroke-dasharray: 120 80;
+}
+
+@keyframes uvSpin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes uvDotPulse {
+  0%, 100% { transform: scale(0.8); opacity: 0.7; }
+  50% { transform: scale(1.2); opacity: 1; }
+}
+
+/* 9. 3D METAL CARD BRUSHED MAGSTRIPE */
+.uv-card-magstripe {
+  background: repeating-linear-gradient(
+    -45deg,
+    #06070a 0px,
+    #06070a 4px,
+    #181b24 4px,
+    #181b24 8px
+  ) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uv-btn-primary,
+  .uv-btn-white,
+  .uv-arrow-relay svg,
+  .uv-switch .uv-knob,
+  .uv-copy svg,
+  .uv-input-ctrl .uv-input-beam {
+    transition-duration: 0.01ms !important;
+  }
+  .uv-loader svg,
+  .uv-loader::before {
+    animation: none !important;
+  }
+}

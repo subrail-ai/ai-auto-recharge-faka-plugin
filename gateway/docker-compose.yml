@@ -1,0 +1,15 @@
+services:
+  redemption-gateway:
+    build:
+      context: ..
+      dockerfile: gateway/Dockerfile
+    ports:
+      - "8788:8788"
+    env_file:
+      - .env
+    volumes:
+      - gateway_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  gateway_data:

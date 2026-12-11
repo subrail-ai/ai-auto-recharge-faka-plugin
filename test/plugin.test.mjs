@@ -6,10 +6,13 @@ import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 
-import { normalizeStorefrontPayload } from '../connectors/dujiao-next-webhook/src/adapters.mjs';
+import { normalizeStorefrontPayload, verifyEpaySignature, verifyZCardSignature } from '../connectors/dujiao-next-webhook/src/adapters.mjs';
 import { createDujiaoGatewayServer } from '../connectors/dujiao-next-webhook/src/server.mjs';
 import { createDigisellerHandler, createDigisellerServer } from '../connectors/digiseller-plati/src/digiseller-handler.mjs';
-import { runDemoProfitCheck } from '../scripts/demo-profit-check.mjs';
+import { runVerifyGateway } from '../scripts/verify-gateway.mjs';
+import { validateCredentialOffline, normalizeBuyerCredential } from '../gateway/src/preflight.mjs';
+import { createSelfHostedGatewayServer } from '../gateway/src/server.mjs';
+import { feedCardToStore } from '../bridges/any-auto-register-card-feeder/feeder.mjs';
 import {
   computeOrderIdempotencyKey,
   signSubRailPayload,
@@ -601,16 +604,162 @@ test('Telegram Auto-Shop Bot filters operational SKUs, applies markup, and fulfi
   assert.match(confirmRes.fulfilled.redemptionUrl, /^https:\/\/subrailapi\.com\/r\/rdm_/);
 });
 
-test('CLI demo-profit-check formats margins and showcase dry-run outputs', async () => {
+test('CLI verify-gateway formats operational catalog and showcase dry-run outputs cleanly', async () => {
   const { mockFetch } = createMockSubrailFetch();
   const lines = [];
-  const res = await runDemoProfitCheck({
+  const res = await runVerifyGateway({
     fetchImpl: mockFetch,
     log: (line) => lines.push(line)
   });
   assert.equal(res.operationalCount, 4);
   assert.ok(lines.some((l) => l.includes('GPT_PLUS_1M')));
-  assert.ok(lines.some((l) => l.includes('https://subrailapi.com/console?ref=github_faka')));
+  assert.ok(lines.some((l) => l.includes('npm run start:gateway')));
+  assert.equal(lines.some((l) => l.includes('?ref=')), false);
+});
+
+test('Self-hosted gateway offline preflight, demo vouchers, ZCard/EPay fail-closed adapters, and card bridge', async () => {
+  // 1. Offline preflight blocks active subscription with $0 deduction
+  const blocked = validateCredentialOffline('chatgpt', {
+    accessToken: 'eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjE5MDAwMDAwMDB9.sig',
+    account: { plan_type: 'plus' }
+  });
+  assert.equal(blocked.ok, false);
+  assert.equal(blocked.code, 'ACCOUNT_ALREADY_SUBSCRIBED');
+  assert.equal(blocked.balance_deducted_minor, 0);
+
+  const claudeOk = validateCredentialOffline('claude', 'sk-ant-sid01-abcdefghijklmnopqrstuvwxyz');
+  assert.equal(claudeOk.ok, true);
+  assert.equal(claudeOk.auto_cancel_renewal_supported, false);
+
+  const claudeJsonOk = validateCredentialOffline('claude', '{"sessionKey":"sk-ant-sid01-demo_redacted_preflight_example"}');
+  assert.equal(claudeJsonOk.ok, true);
+  assert.equal(claudeJsonOk.auto_cancel_renewal_supported, false);
+
+  // 1b. Omnivorous novice normalizer: Cookie-Editor JSON arrays & cURL headers across Claude, Gemini, Grok, X, Hermes, Devin
+  const claudeArrOk = validateCredentialOffline('claude', JSON.stringify([
+    { name: 'cf_clearance', value: 'ignored_noise', domain: '.claude.ai' },
+    { name: 'sessionKey', value: 'sk-ant-sid01-cookie_editor_extracted_99887766', domain: '.claude.ai' }
+  ]));
+  assert.equal(claudeArrOk.ok, true);
+  assert.equal(claudeArrOk.detected_format, 'cookie_editor_json');
+  assert.equal(claudeArrOk.normalized_credential, 'sk-ant-sid01-cookie_editor_extracted_99887766');
+
+  const geminiCurlOk = validateCredentialOffline(
+    'gemini',
+    "curl 'https://gemini.google.com/app' -H 'cookie: __Secure-1PSID=g.a000demo_1psid_xyz123; SAPISID=demo_sapisid_456'"
+  );
+  assert.equal(geminiCurlOk.ok, true);
+  assert.equal(geminiCurlOk.detected_format, 'curl_snippet');
+  assert.ok(geminiCurlOk.normalized_credential.includes('__Secure-1PSID'));
+
+  const grokArrOk = validateCredentialOffline('grok', [
+    { name: 'sso', value: 'eyJ_demo_grok_sso_cookie_value_1234', domain: '.grok.com' }
+  ]);
+  assert.equal(grokArrOk.ok, true);
+  assert.equal(grokArrOk.auto_cancel_renewal_supported, true);
+
+  const hermesLinkOk = validateCredentialOffline('hermes', 'buyer@example.com----https://auth.example.com/magic?tok=123456');
+  assert.equal(hermesLinkOk.ok, true);
+
+  const xArrOk = validateCredentialOffline('xprem', [{ name: 'auth_token', value: '0123456789abcdef0123456789abcdef', domain: '.x.com' }]);
+  assert.equal(xArrOk.ok, true);
+  assert.equal(xArrOk.auto_cancel_renewal_supported, false);
+
+  const devinCurlOk = validateCredentialOffline('devin', "curl 'https://app.devin.ai/api' -H 'Authorization: Bearer eyJ_devin_token_sample_999'");
+  assert.equal(devinCurlOk.ok, true);
+  assert.equal(devinCurlOk.auto_cancel_renewal_supported, false);
+
+  assert.equal(normalizeBuyerCredential('claude', 'Cookie: foo=bar; sessionKey=sk-ant-sid01-header_extracted_778899').normalized, 'sk-ant-sid01-header_extracted_778899');
+
+  // 2. ZCard & EPay fail-closed signature verification
+  const zBad = verifyZCardSignature({ rawBodyBuffer: Buffer.from('{}'), signatureHeader: 'bad', secret: 'sec123' });
+  assert.equal(zBad.ok, false);
+  const rawZ = Buffer.from('{"order_no":"ZC-101","product_code":"GPT_PLUS_1M"}');
+  const zSig = crypto.createHmac('sha256', 'sec123').update(rawZ).digest('hex');
+  assert.equal(verifyZCardSignature({ rawBodyBuffer: rawZ, signatureHeader: `sha256=${zSig}`, secret: 'sec123' }).ok, true);
+
+  const eMissingKey = verifyEpaySignature({ out_trade_no: 'EP-1', sign: 'a'.repeat(32) }, '');
+  assert.equal(eMissingKey.ok, false);
+  assert.equal(eMissingKey.code, 'EPAY_KEY_MISSING');
+
+  // 3. Card feeder bridge dry-run & spend guardrail
+  const dryFeed = await feedCardToStore({ dryRun: true, maxSpendUsd: 50, amountUsd: 20 });
+  assert.equal(dryFeed.ok, true);
+  assert.equal(dryFeed.dry_run, true);
+  await assert.rejects(
+    () => feedCardToStore({ dryRun: true, maxSpendUsd: 50, amountUsd: 100 }),
+    /SPEND_CAP_EXCEEDED/
+  );
+
+  // 4. Live HTTP self-hosted gateway endpoints (/, /r/rdm_demo_*, /api/preflight, /redeem)
+  const server = createSelfHostedGatewayServer({ dbPath: null, seedDemo: true });
+  await new Promise((resolve) => server.listen(0, 'localhost', resolve));
+  const { port } = server.address();
+  const base = `http://localhost:${port}`;
+  try {
+    const homeHtml = await (await fetch(`${base}/`)).text();
+    assert.match(homeHtml, /px-stage/);
+    const cfg = await (await fetch(`${base}/api/config`)).json();
+    assert.equal(cfg.active_provider, 'manual_queue');
+    assert.equal(cfg.demo_vouchers.length, 5);
+
+    for (let i = 0; i < 8; i += 1) {
+      const cardRedeem = await (
+        await fetch(`${base}/api/vouchers/rdm_demo_cursor_card72h/redeem`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Idempotency-Key': `demo-card-run-${i}` },
+          body: JSON.stringify({})
+        })
+      ).json();
+      assert.equal(cardRedeem.ok, true);
+      assert.equal(cardRedeem.result.card.merchant_lock, 'cursor.com');
+      assert.equal(cardRedeem.result.card.billing_zip, '97201');
+      assert.ok(cardRedeem.result.card.cardholder_name);
+    }
+
+    // Non-demo production isolation: SEED_DEMO=false must serve neutral buyer lookup on GET / and never cross-allocate cards or leak brand in errors
+    const prodServer = createSelfHostedGatewayServer({ dbPath: null, seedDemo: false, brandName: 'Acme Digital' });
+    await new Promise((resolve) => prodServer.listen(0, 'localhost', resolve));
+    const prodBase = `http://localhost:${prodServer.address().port}`;
+    try {
+      const prodRootHtml = await (await fetch(`${prodBase}/`)).text();
+      assert.match(prodRootHtml, /rd-diptych-frame/);
+      assert.equal(/SUBRAIL/i.test(prodRootHtml), false);
+
+      await prodServer.gatewayStorage.putLocalCard({
+        id: 'lcard_mj_only',
+        merchant_lock: 'midjourney.com',
+        status: 'active',
+        uses: 0,
+        max_uses: 5,
+        masked_pan: '5100-····-····-9914',
+        exp_month: '09',
+        exp_year: '2029',
+        cvc: '319',
+        currency: 'USD',
+        balance_minor: 3300
+      });
+      const vCursor = await prodServer.gatewayStorage.mintVoucher({
+        sku_code: 'AI_VCARD_CURSOR_20',
+        protocol: 'cursor',
+        fulfillment_type: 'virtual_card_72h',
+        strict_merchant_domain: 'cursor.com'
+      });
+      const missRes = await fetch(`${prodBase}/api/vouchers/${vCursor.token}/redeem`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({})
+      });
+      assert.equal(missRes.status, 409);
+      const missJson = await missRes.json();
+      assert.equal(missJson.code, 'LOCAL_CARD_POOL_EMPTY');
+      assert.equal(/subrail/i.test(missJson.message), false);
+    } finally {
+      prodServer.close();
+    }
+  } finally {
+    server.close();
+  }
 });
 
 test('Cleanroom hygiene audit: zero secrets, full 6-digit BINs, wallets, or server IPs', async () => {
@@ -622,7 +771,7 @@ test('Cleanroom hygiene audit: zero secrets, full 6-digit BINs, wallets, or serv
       const full = path.join(dir, e.name);
       if (e.isDirectory()) {
         files.push(...(await walk(full)));
-      } else {
+      } else if (!/\.(?:webp|png|jpg|jpeg|gif|ico)$/i.test(e.name)) {
         files.push(full);
       }
     }

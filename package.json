@@ -9,7 +9,8 @@
   },
   "scripts": {
     "test": "node --test",
-    "demo": "node scripts/demo-profit-check.mjs",
+    "demo": "node scripts/verify-gateway.mjs",
+    "start:gateway": "node gateway/src/server.mjs",
     "start:dujiao": "node connectors/dujiao-next-webhook/src/server.mjs",
     "start:digiseller": "node connectors/digiseller-plati/src/digiseller-handler.mjs",
     "start:bot": "node starters/telegram-auto-shop-bot/src/bot.mjs"
@@ -19,6 +20,10 @@
     "ai-subscription",
     "virtual-card",
     "dujiao-next",
+    "dujiaoka",
+    "acg-faka",
+    "zcard",
+    "epay",
     "digiseller",
     "plati-market",
     "telegram-bot",

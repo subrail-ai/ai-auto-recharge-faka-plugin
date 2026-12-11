@@ -1,5 +1,9 @@
+import crypto from 'node:crypto';
+import { timingSafeTokenEqual } from '../../../src/core/hmac.mjs';
+
 /**
- * Declarative field-extraction rules for Dujiao-Next, 独角数卡, ACG发卡, and 异次元发卡.
+ * Declarative field-extraction rules for Dujiao-Next, 独角数卡, ACG发卡, 异次元发卡,
+ * ZCard / zcard-next, and 彩虹易支付 (EPay).
  */
 const PLATFORM_FIELD_MAPS = {
   'dujiao-next': {
@@ -37,6 +41,24 @@ const PLATFORM_FIELD_MAPS = {
     contact: ['contact', 'email'],
     credentialPayload: ['secret', 'attach', 'credential_payload'],
     lang: ['lang']
+  },
+  zcard: {
+    orderNo: ['order_no', 'out_trade_no', 'order_id'],
+    goodsKey: ['product_code', 'sku_code', 'goods_id', 'product_id'],
+    siteId: ['site_id', 'tenant_id', 'merchant_id'],
+    quantity: ['quantity', 'qty', 'num'],
+    contact: ['buyer_email', 'email', 'contact'],
+    credentialPayload: ['fulfillment_params', 'credential_payload', 'params', 'remark'],
+    lang: ['lang', 'locale']
+  },
+  epay: {
+    orderNo: ['out_trade_no', 'trade_no'],
+    goodsKey: ['name', 'param', 'sku_code'],
+    siteId: ['pid', 'site_id'],
+    quantity: ['quantity', 'num'],
+    contact: ['email', 'contact'],
+    credentialPayload: ['param', 'credential_payload'],
+    lang: ['lang']
   }
 };
 
@@ -58,11 +80,11 @@ export function normalizeStorefrontPayload(rawPayload, { defaultSiteId = 'store_
   const detectedPlatform =
     (platformHint && PLATFORM_FIELD_MAPS[platformHint] ? platformHint : null) ||
     (payload.platform && PLATFORM_FIELD_MAPS[payload.platform] ? payload.platform : null) ||
-    (payload.commodity_id ? 'yiciyuan' : payload.good_id ? 'acg' : payload.other_ipu ? 'dujiaoka' : 'dujiao-next');
+    (payload.trade_status && payload.pid ? 'epay' : payload.product_code ? 'zcard' : payload.commodity_id ? 'yiciyuan' : payload.good_id ? 'acg' : payload.other_ipu ? 'dujiaoka' : 'dujiao-next');
 
   const rules = PLATFORM_FIELD_MAPS[detectedPlatform];
   const orderNo = pickFirst(payload, [...rules.orderNo, 'order_sn', 'out_trade_no', 'trade_no', 'order_no']);
-  const goodsKey = pickFirst(payload, [...rules.goodsKey, 'sku_code', 'goods_id', 'good_id', 'commodity_id', 'sku']);
+  const goodsKey = pickFirst(payload, [...rules.goodsKey, 'sku_code', 'product_code', 'goods_id', 'good_id', 'commodity_id', 'sku']);
   const siteId = String(pickFirst(payload, [...rules.siteId, 'site_id']) || defaultSiteId).trim();
   const rawQty = pickFirst(payload, [...rules.quantity, 'quantity', 'buy_amount', 'num']);
   const quantity = Math.max(1, Number.parseInt(String(rawQty ?? '1'), 10) || 1);
@@ -80,6 +102,62 @@ export function normalizeStorefrontPayload(rawPayload, { defaultSiteId = 'store_
     credentialPayload,
     lang
   };
+}
+
+/**
+ * Compute standard 彩虹易支付 (EPay) sorted query string MD5 signature.
+ */
+export function computeEpayMd5Sign(params, key) {
+  if (typeof key !== 'string' || !key) {
+    throw new Error('EPAY_KEY is required to compute EPay signature');
+  }
+  const cleanKeys = Object.keys(params || {})
+    .filter((k) => k !== 'sign' && k !== 'sign_type' && params[k] !== undefined && params[k] !== null && String(params[k]) !== '')
+    .sort();
+  const baseStr = cleanKeys.map((k) => `${k}=${params[k]}`).join('&') + key;
+  return crypto.createHash('md5').update(baseStr, 'utf8').digest('hex').toLowerCase();
+}
+
+/**
+ * Verify 彩虹易支付 (EPay) async notification (fail-closed if key or signature is missing).
+ */
+export function verifyEpaySignature(params, key) {
+  if (typeof key !== 'string' || !key.trim()) {
+    return { ok: false, code: 'EPAY_KEY_MISSING', message: 'EPAY_KEY is not configured (fail-closed).' };
+  }
+  const provided = String(params?.sign || '').trim().toLowerCase();
+  if (!/^[0-9a-f]{32}$/.test(provided)) {
+    return { ok: false, code: 'EPAY_SIGNATURE_INVALID', message: 'Missing or malformed MD5 sign.' };
+  }
+  const expected = computeEpayMd5Sign(params, key);
+  if (!timingSafeTokenEqual(provided, expected)) {
+    return { ok: false, code: 'EPAY_SIGNATURE_INVALID', message: 'EPay MD5 digest mismatch.' };
+  }
+  if (params?.trade_status && params.trade_status !== 'TRADE_SUCCESS') {
+    return { ok: false, code: 'EPAY_NOT_PAID', message: `Unexpected trade_status: ${params.trade_status}` };
+  }
+  return { ok: true };
+}
+
+/**
+ * Verify ZCard / zcard-next HMAC-SHA256 webhook signature (fail-closed).
+ */
+export function verifyZCardSignature({ rawBodyBuffer, signatureHeader, secret }) {
+  if (!Buffer.isBuffer(rawBodyBuffer)) {
+    return { ok: false, code: 'INVALID_REQUEST', message: 'Raw body buffer required.' };
+  }
+  if (typeof secret !== 'string' || !secret.trim()) {
+    return { ok: false, code: 'ZCARD_SECRET_MISSING', message: 'ZCARD_WEBHOOK_SECRET is not configured (fail-closed).' };
+  }
+  const cleanHeader = String(signatureHeader || '').trim().replace(/^sha256=/i, '').toLowerCase();
+  if (!/^[0-9a-f]{64}$/.test(cleanHeader)) {
+    return { ok: false, code: 'ZCARD_SIGNATURE_INVALID', message: 'Malformed X-ZCard-Signature header.' };
+  }
+  const expected = crypto.createHmac('sha256', secret).update(rawBodyBuffer).digest('hex');
+  if (!timingSafeTokenEqual(cleanHeader, expected)) {
+    return { ok: false, code: 'ZCARD_SIGNATURE_INVALID', message: 'ZCard HMAC-SHA256 mismatch.' };
+  }
+  return { ok: true };
 }
 
 /**

@@ -1,5 +1,9 @@
 node_modules/
 data/*.json
+gateway/data/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
 !config/*.json
 .env
 *.log
