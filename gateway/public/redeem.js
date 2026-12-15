@@ -10,7 +10,7 @@
       brandSub: '单次凭证核销',
       backShowcase: '← 2.5D 展台',
       monoKickerDirect: 'SINGLE-SCOPE PREFLIGHT RAIL',
-      monoKickerCard: 'MERCHANT-LOCKED 72H CARD RAIL',
+      monoKickerCard: 'MERCHANT-LOCKED REUSABLE CARD',
       lookupTitle: '输入您的兑换凭证',
       lookupSub: '仅校验单次核销权限，无需登录店铺账号，15 秒自助完成提取。',
       lookupLabel: '兑换码 / 链接凭证',
@@ -42,8 +42,8 @@
       spec2Desc: '免交主密码，单笔有效',
       spec3AutoVal: 'AUTO CANCEL',
       spec3AutoDesc: '旁路自动关闭次月续费',
-      spec3CardVal: '72H RECLAIM',
-      spec3CardDesc: '72h 余款自动回收',
+      spec3CardVal: 'CLOSE ANYTIME',
+      spec3CardDesc: '用完随时关卡，未用余额原路退回',
       spec3ManualVal: 'MANUAL CANCEL',
       spec3ManualDesc: '激活后请在账单页手动关续费',
       captionDirectIdle: 'PREFLIGHT SHIELD · $0.00 RISK GATE',
@@ -54,7 +54,7 @@
       demoRibbonLbl: '演示凭证',
       copyInitial: '复制卡号',
       copyEnd: '已复制!',
-      cardIssuedTitle: '72h 虚拟卡已签发并绑定商户',
+      cardIssuedTitle: '单商户锁虚拟卡已签发',
       passActivatedTitle: '核销激活成功',
       passQueuedTitle: '已通过离线预检并进入本地待发队列',
       directDoneSummary: '已完成直充离线核验与交付（本地沙盒模式）。',
@@ -85,14 +85,14 @@
         rdm_demo_claude_manual: 'Claude 直充',
         rdm_demo_gemini_pro: 'Gemini 直充',
         rdm_demo_grok_super: 'Grok 直充',
-        rdm_demo_cursor_card72h: 'Cursor 72h 卡'
+        rdm_demo_cursor_card72h: 'Cursor 专用卡'
       },
       subFallbacks: {
         chatgpt: '一键打开官方会话页全选复制即可，不支持账号密码。已订阅号 $0.00 自动拦截，旁路关续费。',
         claude: '无需找 sk-ant-sid 字段名：安装 Cookie-Editor 后在 claude.ai 一键 Export JSON 整段粘贴，系统自动提取。',
         gemini: '在 gemini.google.com 用 Cookie-Editor 一键 Export JSON 整段粘贴，系统自动裁剪无关 Cookie 至 ≤256KB。',
         grok: '在 grok.com 登录并使用 Cookie-Editor 一键 Export JSON 整段粘贴，激活后自动关闭次月续费。',
-        cursor: '免交账号密码！一键领取锁定 cursor.com 的 72h 虚拟卡，含美国免税账单地址与邮编 97201。'
+        cursor: '免交账号密码！一键领取锁定 cursor.com 的专用虚拟卡，含美国免税账单地址与邮编 97201，续充 0 费，用完随时关卡退余额。'
       }
     },
     en: {
@@ -100,7 +100,7 @@
       brandSub: 'Single-Scope',
       backShowcase: '← 2.5D Gallery',
       monoKickerDirect: 'SINGLE-SCOPE PREFLIGHT RAIL',
-      monoKickerCard: 'MERCHANT-LOCKED 72H CARD RAIL',
+      monoKickerCard: 'MERCHANT-LOCKED REUSABLE CARD',
       lookupTitle: 'Enter your voucher token',
       lookupSub: 'Single-scope verification with zero store login required. Completes in 15 seconds.',
       lookupLabel: 'Voucher code / token',
@@ -132,8 +132,8 @@
       spec2Desc: 'Zero password handoff · single-order token',
       spec3AutoVal: 'AUTO CANCEL',
       spec3AutoDesc: 'Sidecar disables auto-renewal after top-up',
-      spec3CardVal: '72H RECLAIM',
-      spec3CardDesc: 'Unused funds auto-reclaim after 72 hours',
+      spec3CardVal: 'CLOSE ANYTIME',
+      spec3CardDesc: 'Close card anytime to refund unused funds',
       spec3ManualVal: 'MANUAL CANCEL',
       spec3ManualDesc: 'Disable renewal manually in provider billing',
       captionDirectIdle: 'PREFLIGHT SHIELD · $0.00 RISK GATE',
@@ -144,7 +144,7 @@
       demoRibbonLbl: 'DEMO VOUCHERS',
       copyInitial: 'Copy PAN',
       copyEnd: 'Copied!',
-      cardIssuedTitle: '72h Merchant-Locked Card Issued',
+      cardIssuedTitle: 'Merchant-Locked Virtual Card Issued',
       passActivatedTitle: 'Pass Activated',
       passQueuedTitle: 'Preflight Passed & Queued Locally',
       directDoneSummary: 'Direct fulfillment verified cleanly (offline self-hosted demo mode).',
@@ -175,14 +175,14 @@
         rdm_demo_claude_manual: 'Claude Direct',
         rdm_demo_gemini_pro: 'Gemini Direct',
         rdm_demo_grok_super: 'Grok Direct',
-        rdm_demo_cursor_card72h: 'Cursor 72h Card'
+        rdm_demo_cursor_card72h: 'Cursor Card'
       },
       subFallbacks: {
         chatgpt: 'Open the 1-click session URL, copy all & paste. No password needed; blocks existing plans at $0.00.',
         claude: 'Zero field hunting: export JSON with Cookie-Editor on claude.ai and paste the full clipboard.',
         gemini: 'Export Google Cookies JSON on gemini.google.com; non-Google cookies are pruned cleanly under 256KB.',
         grok: 'Export Cookies JSON on grok.com and paste the whole output; sidecar auto-cancel arms automatically.',
-        cursor: 'Locked to cursor.com with +10% tax/FX cushion, US tax-free billing ZIP 97201, and 72h auto-reclaim.'
+        cursor: 'Locked to cursor.com with +10% tax/FX cushion and US tax-free billing ZIP 97201. Top up at $0 fee and close anytime to refund unused balance.'
       }
     },
     ru: {
@@ -190,7 +190,7 @@
       brandSub: 'Одноразовый токен',
       backShowcase: '← 2.5D Витрина',
       monoKickerDirect: 'SINGLE-SCOPE PREFLIGHT RAIL',
-      monoKickerCard: 'MERCHANT-LOCKED 72H CARD RAIL',
+      monoKickerCard: 'MERCHANT-LOCKED REUSABLE CARD',
       lookupTitle: 'Введите код ваучера',
       lookupSub: 'Проверка одноразового токена без входа в магазин занимает 15 секунд.',
       lookupLabel: 'Код или токен ваучера',
@@ -222,8 +222,8 @@
       spec2Desc: 'Без передачи пароля · токен одного заказа',
       spec3AutoVal: 'AUTO CANCEL',
       spec3AutoDesc: 'Автоотмена продления после активации',
-      spec3CardVal: '72H RECLAIM',
-      spec3CardDesc: 'Автовозврат остатка через 72 часа',
+      spec3CardVal: 'CLOSE ANYTIME',
+      spec3CardDesc: 'Закройте карту в любой момент — остаток вернётся на баланс',
       spec3ManualVal: 'MANUAL CANCEL',
       spec3ManualDesc: 'Отключите автопродление в биллинге сервиса',
       captionDirectIdle: 'PREFLIGHT SHIELD · $0.00 RISK GATE',
@@ -234,7 +234,7 @@
       demoRibbonLbl: 'ДЕМО-ВАУЧЕРЫ',
       copyInitial: 'Копировать',
       copyEnd: 'Скопировано!',
-      cardIssuedTitle: 'Виртуальная карта на 72ч выпущена',
+      cardIssuedTitle: 'Виртуальная карта выпущена',
       passActivatedTitle: 'Активация выполнена',
       passQueuedTitle: 'Проверка пройдена · заказ в очереди',
       directDoneSummary: 'Проверка и выдача выполнены успешно (офлайн демо-режим).',
@@ -265,14 +265,14 @@
         rdm_demo_claude_manual: 'Claude Прямое',
         rdm_demo_gemini_pro: 'Gemini Прямое',
         rdm_demo_grok_super: 'Grok Прямое',
-        rdm_demo_cursor_card72h: 'Cursor Карта 72ч'
+        rdm_demo_cursor_card72h: 'Cursor Карта'
       },
       subFallbacks: {
         chatgpt: 'Откройте ссылку сессии в 1 клик, скопируйте всё без пароля и вставьте ниже.',
         claude: 'Экспортируйте JSON через Cookie-Editor на claude.ai целиком — ключ извлечётся сам.',
         gemini: 'Экспортируйте JSON на gemini.google.com — система сама обрежет лишнее до 256 КБ.',
         grok: 'Экспортируйте JSON на grok.com целиком; автоотмена продления включится сама.',
-        cursor: 'Привязка к cursor.com + буфер +10% FX + адрес США без налога (97201) и автовозврат 72ч.'
+        cursor: 'Привязка к cursor.com + буфер +10% FX + адрес США без налога (97201). Пополнение 0%, остаток возвращается при закрытии.'
       }
     },
     es: {
@@ -280,7 +280,7 @@
       brandSub: 'Ámbito único',
       backShowcase: '← Galería 2.5D',
       monoKickerDirect: 'SINGLE-SCOPE PREFLIGHT RAIL',
-      monoKickerCard: 'MERCHANT-LOCKED 72H CARD RAIL',
+      monoKickerCard: 'MERCHANT-LOCKED REUSABLE CARD',
       lookupTitle: 'Introduce tu código de canje',
       lookupSub: 'Validación de un solo uso sin iniciar sesión en la tienda, en 15 segundos.',
       lookupLabel: 'Código o token de cupón',
@@ -312,8 +312,8 @@
       spec2Desc: 'Sin contraseña · token limitado a este pedido',
       spec3AutoVal: 'AUTO CANCEL',
       spec3AutoDesc: 'Cancela la renovación automática tras activar',
-      spec3CardVal: '72H RECLAIM',
-      spec3CardDesc: 'Recuperación automática del saldo en 72 horas',
+      spec3CardVal: 'CLOSE ANYTIME',
+      spec3CardDesc: 'Cierra la tarjeta cuando quieras y recupera el saldo sobrante',
       spec3ManualVal: 'MANUAL CANCEL',
       spec3ManualDesc: 'Desactiva manualmente la renovación en facturación',
       captionDirectIdle: 'PREFLIGHT SHIELD · $0.00 RISK GATE',
@@ -324,7 +324,7 @@
       demoRibbonLbl: 'CUPONES DEMO',
       copyInitial: 'Copiar',
       copyEnd: '¡Copiado!',
-      cardIssuedTitle: 'Tarjeta virtual de 72h emitida',
+      cardIssuedTitle: 'Tarjeta virtual emitida',
       passActivatedTitle: 'Activación completada',
       passQueuedTitle: 'Verificación superada · en cola local',
       directDoneSummary: 'Verificación y entrega completadas (modo demo offline).',
@@ -355,14 +355,14 @@
         rdm_demo_claude_manual: 'Claude Directo',
         rdm_demo_gemini_pro: 'Gemini Directo',
         rdm_demo_grok_super: 'Grok Directo',
-        rdm_demo_cursor_card72h: 'Tarjeta Cursor 72h'
+        rdm_demo_cursor_card72h: 'Tarjeta Cursor'
       },
       subFallbacks: {
         chatgpt: 'Abre la URL de sesión en 1 clic, copia todo sin contraseña y pega abajo.',
         claude: 'Sin buscar campos: exporta JSON con Cookie-Editor en claude.ai y pega todo.',
         gemini: 'Exporta Cookies JSON en gemini.google.com; se recorta automáticamente bajo 256 KB.',
         grok: 'Exporta Cookies JSON en grok.com y pégalo entero; incluye autocancelación.',
-        cursor: 'Bloqueada en cursor.com con +10% FX, ZIP sin impuestos 97201 y recuperación 72h.'
+        cursor: 'Bloqueada en cursor.com con +10% FX y ZIP sin impuestos 97201. Recarga $0 y cierra cuando quieras.'
       }
     }
   };
@@ -1172,7 +1172,7 @@
       document.getElementById('metalCardExp').textContent = targetExp;
       document.getElementById('metalCardCvc').textContent = targetCvc;
     }
-    document.getElementById('metalCardReuse').textContent = c.reusable_quota || '72h auto-reclaim';
+    document.getElementById('metalCardReuse').textContent = c.reusable_quota || 'Close anytime';
     document.getElementById('metalCopyBtn').hidden = !(c.pan || c.masked_pan);
     document.getElementById('cardArtifactCaption').textContent = t.captionCardDone;
     document.getElementById('cardCaptionDot')?.classList.add('is-ok');
@@ -1307,8 +1307,8 @@
       st.textContent = t.cardIssuedTitle;
       const desc = document.createElement('div');
       desc.textContent = isZh
-        ? `仅限在 ${c.merchant_lock || 'cursor.com'} 结账使用 · 72h 后自动回收未用余额 · 杜绝次月自动续费`
-        : `${c.merchant_lock || 'cursor.com'} locked · limit $${c.balance_usd || '22.00'} USD · auto-reclaim after 72h`;
+        ? `仅限在 ${c.merchant_lock || 'cursor.com'} 结账使用 · 活卡续充 0 手续费 · 用完随时关卡退回未用余额`
+        : `${c.merchant_lock || 'cursor.com'} locked · limit $${c.balance_usd || '22.00'} USD · close anytime to refund unused balance`;
       box.append(st, desc);
       panel.appendChild(box);
 
@@ -1463,7 +1463,7 @@
       document.getElementById('metalCardPan').textContent = '4000 · •••• · •••• · ••••';
       document.getElementById('metalCardExp').textContent = '--/--';
       document.getElementById('metalCardCvc').textContent = '---';
-      document.getElementById('metalCardReuse').textContent = '72h · 5–6 accounts';
+      document.getElementById('metalCardReuse').textContent = '5–6 accts · Close anytime';
       document.getElementById('metalCopyBtn').hidden = true;
       document.getElementById('cardArtifactCaption').textContent = t.captionCardIdle;
     } else {
@@ -1633,8 +1633,8 @@
       flipFront: '背面规则',
       flipBack: '返回正面',
       rule1: '单商户锁死校验 · +10% 汇率缓冲自动退回余额',
-      rule2: '72 小时内重复追充 0 手续费 · 单卡稳分摊 5–6 个独立账号',
-      tag: 'MERCHANT-LOCKED · 72H RECLAIM',
+      rule2: '活卡重复追充 0 手续费 · 单卡稳分摊 5–6 个独立账号 · 用完随时关退余款',
+      tag: 'MERCHANT-LOCKED · CLOSE ANYTIME',
       hint: '移动光标 3D 检视卡片 · 点击卡面翻转背面安全码',
       hintActive: 'MERCHANT-LOCKED · ZERO RECHARGE FEE',
     },
@@ -1643,8 +1643,8 @@
       flipFront: 'Back',
       flipBack: 'Front',
       rule1: 'Merchant-locked rail · Unused +10% FX buffer auto-reclaimed',
-      rule2: 'Zero recharge fee within 72h · Reuse smoothly across 5–6 accounts',
-      tag: 'MERCHANT-LOCKED · 72H RECLAIM',
+      rule2: 'Zero recharge fee · Reuse smoothly across 5–6 accounts · Close anytime',
+      tag: 'MERCHANT-LOCKED · CLOSE ANYTIME',
       hint: 'Move cursor to tilt in 3D · Click card to flip for CVC',
       hintActive: 'MERCHANT-LOCKED · ZERO RECHARGE FEE',
     },
@@ -1653,8 +1653,8 @@
       flipFront: 'Оборот',
       flipBack: 'Лицевая',
       rule1: 'Привязка к мерчанту · Буфер +10% возвращается на баланс',
-      rule2: 'Пополнение 0% в течение 72 ч · До 5–6 аккаунтов на одну карту',
-      tag: 'MERCHANT-LOCKED · 72H RECLAIM',
+      rule2: 'Пополнение 0% · До 5–6 аккаунтов на карту · Закрытие в любой момент',
+      tag: 'MERCHANT-LOCKED · CLOSE ANYTIME',
       hint: 'Двигайте курсор для 3D-наклона · Нажмите для переворота',
       hintActive: 'MERCHANT-LOCKED · ZERO RECHARGE FEE',
     },
@@ -1663,8 +1663,8 @@
       flipFront: 'Reverso',
       flipBack: 'Frente',
       rule1: 'Bloqueo por comercio · Margen +10% reembolsado al saldo',
-      rule2: 'Recarga 0% por 72h · Reutilizable en 5–6 cuentas independientes',
-      tag: 'MERCHANT-LOCKED · 72H RECLAIM',
+      rule2: 'Recarga 0% · Reutilizable en 5–6 cuentas · Cierra cuando quieras',
+      tag: 'MERCHANT-LOCKED · CLOSE ANYTIME',
       hint: 'Mueve el cursor para inclinación 3D · Haz clic para voltear',
       hintActive: 'MERCHANT-LOCKED · ZERO RECHARGE FEE',
     },

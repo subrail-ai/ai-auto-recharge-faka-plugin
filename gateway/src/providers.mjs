@@ -160,7 +160,7 @@ export class LocalCardPoolProvider {
         reusable_quota: `${allocated.uses}/${allocated.max_uses} uses`,
         is_demo_card: String(voucher.token || '').startsWith('rdm_demo_')
       },
-      summary: `72h merchant-locked card assigned (${allocated.merchant_lock}).`
+      summary: `Merchant-locked virtual card assigned (${allocated.merchant_lock}).`
     };
   }
 }

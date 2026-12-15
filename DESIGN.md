@@ -1,7 +1,7 @@
 ---
 version: alpha
 name: SubRail Architectural Instrument White
-description: Pure Gallery Standard White and Obsidian Hardware design system for the SubRail self-hosted AI subscription top-up and 72h merchant-locked virtual card gateway, fusing Attio 1px cool-slate architectural grids, Clerk 45-degree chamfered dark hardware stages, and ElevenLabs 0.5px micro-ring precision optics.
+description: Pure Gallery Standard White and Obsidian Hardware design system for the SubRail self-hosted AI subscription top-up and merchant-locked reusable virtual card gateway, fusing Attio 1px cool-slate architectural grids, Clerk 45-degree chamfered dark hardware stages, and ElevenLabs 0.5px micro-ring precision optics.
 ---
 
 # SubRail Architectural Instrument White

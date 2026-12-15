@@ -385,7 +385,7 @@
         skuCode: '"AI_VCARD_CURSOR_20"',
         lock: 'LOCKED · cursor.com',
         amt: '$22.00 USD',
-        tag: '72H · 0% RECHARGE',
+        tag: '0% RECHARGE · REUSABLE',
         pan: '4000 · 8420 · 1900 · 4821',
         exp: '12/29',
         cvc: '842',
@@ -394,23 +394,23 @@
         step1: '通过 · $0.00 预扣',
         step2: '单商户锁卡 · 免交密码',
         linkHref: '/r/rdm_demo_cursor_card72h',
-        linkText: '打开真实 Cursor 72h 核销券 →',
+        linkText: '打开真实 Cursor 虚拟卡核销券 →',
       },
       midjourney: {
         orderSn: '"DJ20261211092"',
         skuCode: '"AI_VCARD_MJ_30"',
         lock: 'LOCKED · midjourney.com',
         amt: '$33.00 USD',
-        tag: '72H · +10% FX BUFFER',
+        tag: '+10% FX · CLOSE ANYTIME',
         pan: '5100 · 4290 · 8810 · 9914',
         exp: '09/29',
         cvc: '319',
         reuse: '5 accts',
-        route: '/r/rdm_demo_mj_72h',
+        route: '/r/rdm_demo_mj_card',
         step1: '通过 · $0.00 预扣',
-        step2: 'MJ 专用卡 · 余款退回',
+        step2: 'MJ 专用卡 · 余款可退',
         linkHref: '/r/rdm_demo_cursor_card72h',
-        linkText: '打开 72h 虚拟卡白板台 →',
+        linkText: '打开虚拟卡白板自提台 →',
       },
       chatgpt: {
         orderSn: '"DJ20261211104"',
@@ -527,7 +527,7 @@
     manual_cancel_notice: () => '透明边界提示：Claude 激活后需在官方账单页手动关闭自动续费',
     format: () => '凭据格式结构校验通过',
     non_empty: (ok) => (ok ? '已检测到凭据载荷' : '请先粘贴账号凭据载荷再运行体检'),
-    card_scene_ready: () => '72h 单商户锁虚拟卡免交账号密码，就绪可签发',
+    card_scene_ready: () => '单商户锁虚拟卡免交账号密码，就绪可签发',
   };
 
   function initPreflightStudio() {
@@ -713,8 +713,8 @@
       const isCloud = !!sw?.checked;
       if (swLabel) {
         swLabel.textContent = isCloud
-          ? '启用云端 72h 自动履约（当前：已开启 subrail）'
-          : '启用云端 72h 自动履约（当前：本地离线 manual）';
+          ? '启用云端自动履约（当前：已开启 subrail）'
+          : '启用云端自动履约（当前：本地离线 manual）';
       }
       if (envEl) {
         const nextText = isCloud

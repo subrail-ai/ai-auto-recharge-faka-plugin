@@ -1,102 +1,69 @@
 <p align="center">
-  <img src="./assets/logo.svg" width="84" alt="SubRail 开源自动发货网关" />
+  <img src="./assets/preview-parallax.png" alt="自托管 AI 自动发货网关与零水印买家自提台" width="100%" />
 </p>
 
 <h1 align="center">ai-auto-recharge-faka-plugin</h1>
 
 <p align="center">
-  <strong>自托管 AI 协议充值与自动发货网关 · 虚拟卡自动开卡与卡台对接 · 零水印买家自提台</strong><br/>
-  <sub>原生支持 独角数卡 (DujiaoKA) · Dujiao-Next · 异次元发卡 (ACG-Faka) · ZCard · 彩虹易支付 · Digiseller · any-auto-register 卡池桥接</sub>
+  <strong>给 AI 代充商和发卡站长用的自动发货网关 &amp; 零水印买家自提台</strong><br/>
+  <sub>零第三方依赖 · 开箱本地就能跑 · 原生对接 独角数卡 / Dujiao-Next / 异次元发卡 / ZCard / 彩虹易支付 / Digiseller / Telegram 机器人</sub>
 </p>
 
 <p align="center">
   <a href="./README.md">English</a> ·
-  <a href="./README.zh-CN.md">简体中文</a> ·
+  <a href="./README.zh-CN.md"><strong>简体中文</strong></a> ·
   <a href="./README.ru.md">Русский</a> ·
-  <a href="./gateway/docker-compose.yml">Docker Compose</a> ·
-  <a href="./DESIGN.md">UI 设计规范</a>
+  <a href="./gateway/docker-compose.yml">Docker 一键部署</a> ·
+  <a href="https://github.com/subrail-ai/ai-subscription-card-matrix">16 家 AI 防拒付对照表</a>
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Node.js-%E2%89%A520.0%20ESM-111827?style=flat-square" alt="Node 20+" />
   <img src="https://img.shields.io/badge/依赖-零第三方依赖-1D4ED8?style=flat-square" alt="零第三方依赖" />
-  <img src="https://img.shields.io/badge/架构-完全离线自托管优先-16A34A?style=flat-square" alt="离线优先" />
-  <img src="https://img.shields.io/badge/License-MIT-475569?style=flat-square" alt="MIT License" />
+  <img src="https://img.shields.io/badge/运行模式-完全离线可自托管-16A34A?style=flat-square" alt="离线可自托管" />
+  <img src="https://img.shields.io/badge/License-MIT-475569?style=flat-square" alt="MIT" />
 </p>
 
 ---
 
-## 项目简介
+## 专门解决发卡站卖 AI 订阅的 4 个麻烦
 
-**`ai-auto-recharge-faka-plugin`** 是一套 **零外部 npm 依赖、开箱即用、100% 可离线自托管** 的 AI 订阅协议充值与发卡台自动发货网关。
+做 ChatGPT Plus、Claude Pro、Gemini、SuperGrok、Cursor、Midjourney 自动发货，最容易出事的就四件事：**买家不会导 Cookie、号里本来就有会员白扣一次钱、带水印链接被买家顺藤摸瓜跑单、半夜没人发货**。
 
-针对 **独角数卡 (DujiaoKA)**、**Dujiao-Next**、**异次元发卡 (ACG-Faka)**、**ZCard**、**彩虹易支付** 与 **Telegram 发卡 Bot** 常见痛点，本项目直接提供完整可运行的本地服务引擎：
+这套开源工具不用装任何第三方 npm 包，本地直接跑起来：
 
-1. **无需注册任何外部平台，本地即可跑全流程**：内置 SQLite (`node:sqlite`，Node 20 自动回落 JSON 原子存储)、本地人工履约队列 (`manual`) 与本地卡池发卡器 (`local_card`)。
-2. **标准白零水印买家自提台 (`/r/:token`)**：自带 `简体中文 / EN / RU / ES` 四语切换、离线凭证预检（命中已订阅账号 `0` 扣款拦截）、72 小时单商户虚拟卡展示与手动续费边界提示。
-3. **2.5D 建筑画廊展示主页 (`/`)**：用于本地演示与卡台说明展示，无任何强制营销水印或导流跳转。
-4. **一行 `.env` 无缝切换托管履约通道**：若你后续不想自维海外卡池或协议环境，只需把 `FULFILLMENT_PROVIDER=subrail` 并填入服务端 Key，即可平滑接入外部统一履约接口，原有卡台回调协议与买家提卡链接格式无需改动（免绑卡邮箱注册即领 **$500 沙箱测试额度与 `sk_test_*`**：<https://subrailapi.com/login?utm_source=github_faka>）。
+1. **买家提卡只看得到你的店（`/r/:token` 零水印白板页）**：自带中/英/俄/西四语，ChatGPT/Claude/Gemini/Grok 全程有小白图文引导，买家不用交账号密码，15 秒自己填完或领走单商户虚拟卡。
+2. **充前先体检，废单 0 扣费**：买家账号如果已经开了会员、或者贴的 Cookie 过期/残缺，发单前直接拦截提示，不乱扣你的货款，卡密也能保留。
+3. **常见发卡网和 TG 机器人直接能接**：内置 **独角数卡 (DujiaoKA / Dujiao-Next)**、**异次元 (ACG-Faka)**、**ZCard**、**彩虹易支付**、**Digiseller / Plati** 和 **Telegram 发卡 Bot** 的验签回调模板（没配密钥默认直接拒单，防止别人伪造发货）。
+4. **纯本地也能用，想偷懒就改 1 行 `.env`**：默认直接连你自己的手工队列（`manual`）或本地 SQLite 卡池（`local_card`，支持 `any-auto-register` `cards.db` 桥接）；如果你不想自己维护海外卡段和直充通道，改一行 `FULFILLMENT_PROVIDER=subrail` 就能切到自动履约（活卡续充 0 手续费、用完随时关卡退余额）。
 
-### 界面预览（本地自托管网关实屏）
+### 买家实际看到的零水印提卡页（`/r/:token`）
 
-| 2.5D 展示主页 (`/`) | 零水印买家核销自提台 (`/r/:token`) |
-| :---: | :---: |
-| ![Showcase Preview](./assets/preview-parallax.png) | ![Buyer Redemption Preview](./assets/preview-redeem.png) |
-
----
-
-## 系统架构
-
-```text
-  卡台支付回调 (独角数卡 DujiaoKA / Dujiao-Next / 异次元 ACG-Faka / ZCard / 彩虹易支付)
-         │
-         ▼  Fail-Closed HMAC / SHA-256 / 易支付 MD5 验签 + 本地文件/数据库订单锁
-  ┌────────────────────────────────────────────────────────────────────────────┐
-  │  自托管履约网关 (gateway/src/server.mjs, localhost:8788)                    │
-  │  ├─ /                  2.5D 多层视差展示与自助查单弹窗                       │
-  │  ├─ /r/:token          四语零水印买家自提台（直充预检 / 72h 虚拟卡 / 边界提示）│
-  │  ├─ /api/preflight     离线凭证格式与已订阅状态核验（先拦截，不盲目扣费）      │
-  │  └─ Provider 路由      FULFILLMENT_PROVIDER = manual | local_card | subrail│
-  └──────────┬───────────────────────────┬──────────────────────────┬──────────┘
-             ▼                           ▼                          ▼
-   [ManualQueueProvider]      [LocalCardPoolProvider]     [SubRailCloudProvider]
-   本地人工排队履约 + 状态流   本地 SQLite 卡池分摊 +      一行 .env 可选切换托管 API
-                              any-auto-register 桥接
-```
-
-### 运行模式对比
-
-| 能力维度 | `manual`（默认纯本地） | `local_card`（本地卡池） | `subrail`（可选托管） |
-| :--- | :--- | :--- | :--- |
-| **是否需要外部 Key** | 不需要（开箱离线） | 不需要（读本地 `cards` 表） | 需要配置 `SUBRAIL_API_KEY` |
-| **订单存储与幂等** | 本地 SQLite / JSON | 本地 SQLite / JSON | 本地锁 + 上游 `Idempotency-Key` |
-| **离线凭证预检** | 启用（`preflight.mjs`） | 启用（`preflight.mjs`） | 离线预检 + 线上双重校验 |
-| **虚拟卡均摊与展示** | 展示指引与人工排队 | 发放本地卡池虚拟卡 | 72h 单商户锁定虚拟卡 |
-| **卡台回调适配** | 独角/异次元/ZCard/易支付 | 独角/异次元/ZCard/易支付 | 独角/异次元/ZCard/易支付 |
+<p align="center">
+  <img src="./assets/preview-redeem.png" alt="买家零水印提卡与虚拟卡结账页面预览" width="96%" />
+</p>
 
 ---
 
-## 快速启动（离线即可运行）
+## 30 秒在自己电脑跑起来看效果（不用注册任何平台）
 
 ```bash
 git clone https://github.com/subrail-ai/ai-auto-recharge-faka-plugin.git
 cd ai-auto-recharge-faka-plugin
 
-# 1. 启动本地网关（自动初始化 SQLite 与 3 条演示兑换单）
+# 1. 启动本地网关（自带 SQLite 和 5 条演示兑换单）
 npm run start:gateway
-# -> 首页展示: http://localhost:8788/
-# -> ChatGPT 直充自提演示: http://localhost:8788/r/rdm_demo_chatgpt_direct
-# -> Cursor 72h 虚拟卡自提演示: http://localhost:8788/r/rdm_demo_cursor_card72h
-# -> Claude 续费边界演示: http://localhost:8788/r/rdm_demo_claude_manual
+# -> 网关首页:        http://localhost:8788/
+# -> ChatGPT 直充演示: http://localhost:8788/r/rdm_demo_chatgpt_direct
+# -> Cursor 虚拟卡演示: http://localhost:8788/r/rdm_demo_cursor_card72h
+# -> Claude 续费提醒演示: http://localhost:8788/r/rdm_demo_claude_manual
 
-# 2. 运行离线网关与预检冒烟验证
+# 2. 跑冒烟演示和全套自动化测试
 npm run demo
-
-# 3. 运行全套单元测试（易支付 MD5 / ZCard HMAC / 预检 / 网关 / 桥接器 / 脱敏审计）
 npm test
 ```
 
-Docker 一键运行：
+用 Docker 一键起服务：
 
 ```bash
 cd gateway
@@ -105,27 +72,36 @@ docker compose up --build
 
 ---
 
-## 目录模块说明
+## 三种运行模式对比（按需切换）
 
-- **`gateway/`** — 独立自托管服务核心，包括 `server.mjs` HTTP 服务、`storage.mjs` SQLite 存储、`preflight.mjs` 离线凭证预检、`providers.mjs` 路由与零水印前端 `public/`。
-- **`connectors/dujiao-next-webhook/`** — 面向 **独角数卡 / Dujiao-Next**、**异次元发卡**、**ZCard**（`X-ZCard-Signature` HMAC-SHA256）与 **彩虹易支付**（标准 MD5 `sign` 参数字典序验签）的 Fail-Closed 适配器。未配置密钥时默认拒绝回调（`401`）。
-- **`connectors/digiseller-plati/`** — 俄语/英语跨境数字商城 Digiseller 与 Plati.Market 回调转换器。
-- **`bridges/any-auto-register-card-feeder/`** — 将虚拟卡数据安全写入 `any-auto-register`（`card_store.py` 同款 SQLite `cards` 表结构）的本地桥接工具，支持 `--dry-run` 预演与 `--max-spend-usd` 金额上限锁定。
-- **`starters/telegram-auto-shop-bot/`** — 轻量 Telegram 自动售卡与凭证派发 Bot 模板。
+| 功能 | `manual`（默认纯本地） | `local_card`（接你自己的卡池） | `subrail`（改 1 行 `.env` 自动发货） |
+| :--- | :--- | :--- | :--- |
+| **需要外部账号/Key 吗？** | 不需要（纯离线） | 不需要（读本地 `cards` 表） | 填 `SUBRAIL_API_KEY` |
+| **零水印四语买家自提页** | 自带 | 自带 | 自带 |
+| **充前 0 扣费体检** | 本地校验格式和有效期 | 本地校验格式和有效期 | 本地 + 线上双重校验 |
+| **虚拟卡发货** | 人工队列 / 指引 | 发你本地 SQLite 卡池 | 自动发单商户卡（续充 0 费、随时关卡退余额） |
+| **发卡网回调支持** | 独角/异次元/ZCard/易支付/TG | 独角/异次元/ZCard/易支付/TG | 独角/异次元/ZCard/易支付/TG |
+
+想实测自动发货但不先掏钱？去 [subrailapi.com](https://subrailapi.com/?lang=zh-CN&utm_source=github_faka) 用邮箱注册就能拿到免费测试模式（`sk_test_*`）；正式跑量 **USDT (BEP20/TRC20) 充钱 0% 手续费，`$10` 就能起测**。
 
 ---
 
-## 安全与运维红线
+## 目录说明
 
-- **Fail-Closed 默认安全拦截**：所有卡台回调路由（`/hook/paid`、`/hook/zcard`、`/hook/epay`）未设置对应密钥时直接返回 `401`，杜绝无鉴权伪造发货。
-- **服务端密钥隔离**：`sk_*` 类高权限凭据绝不出前端；买家只接收单个订单作用域的 `/r/:token` 自提链接。
-- **如实标注平台续费边界**：对于不开放自动取消次月订阅接口的平台，前端页面会强制显示清晰提示，避免售后误解。
+- **`gateway/`** — 独立发卡网关主程序（`server.mjs`）、SQLite/JSON 存储（`storage.mjs`）、离线体检（`preflight.mjs`）、四语零水印买家页（`public/redeem.html`）。
+- **`connectors/dujiao-next-webhook/`** — 独角数卡 / Dujiao-Next / 异次元 / ZCard / 彩虹易支付安全回调适配器（未配密钥一律返回 `401` 拒绝伪造回调）。
+- **`connectors/digiseller-plati/`** — 俄语区 Digiseller / Plati.Market 回调适配，自动签发 `?lang=ru` 俄语提卡页。
+- **`bridges/any-auto-register-card-feeder/`** — 对接 `any-auto-register` `cards.db` 的本地卡池桥接工具，带 `--dry-run` 和金额上限保护。
+- **`starters/telegram-auto-shop-bot/`** — 轻量 Telegram 自动售卡机器人模板。
 
-## 关联仓库
+---
 
-- [`mcp-virtual-card-ai-topup`](https://github.com/subrail-ai/mcp-virtual-card-ai-topup) — 带本地消费护栏的 AI Agent Stdio MCP 服务端。
-- [`ai-subscription-fulfillment-sdk`](https://github.com/subrail-ai/ai-subscription-fulfillment-sdk) — 零依赖 Node.js / TypeScript / Python SDK。
-- [`ai-subscription-card-matrix`](https://github.com/subrail-ai/ai-subscription-card-matrix) — 2026 主流 AI 订阅兼容矩阵与 Stripe `decline_code` 离线诊断工具。
+## 配套开源工具与交流
+
+- **2026 16 家 AI 虚拟卡防拒付对照表 + Stripe 排障 CLI**：[`ai-subscription-card-matrix`](https://github.com/subrail-ai/ai-subscription-card-matrix)
+- **Node.js / TypeScript / Python SDK**：[`ai-subscription-fulfillment-sdk`](https://github.com/subrail-ai/ai-subscription-fulfillment-sdk)
+- **带本地支出上限的 AI Agent MCP 工具**：[`mcp-virtual-card-ai-topup`](https://github.com/subrail-ai/mcp-virtual-card-ai-topup)
+- **Telegram 官方动态与对接**：[`@SubRailNews`](https://t.me/SubRailNews) · 商家直连 [`@SubRailHQ`](https://t.me/SubRailHQ)
 
 ## 开源协议
 

@@ -77,19 +77,19 @@ export const DEMO_VOUCHERS = Object.freeze([
   {
     token: 'rdm_demo_cursor_card72h',
     sku_code: 'AI_VCARD_CURSOR_20',
-    sku_name: 'Cursor Pro 72h Merchant-Locked Card ($20)',
-    sku_name_zh: 'Cursor 72h 虚拟卡',
+    sku_name: 'Cursor Pro Merchant-Locked Virtual Card ($20)',
+    sku_name_zh: 'Cursor 专用虚拟卡',
     protocol: 'cursor',
     fulfillment_type: 'virtual_card_72h',
     status: 'issued',
-    credential_hint: 'No account password required (Click to issue locked 72h card)',
+    credential_hint: 'No account password required (Click to issue locked card)',
     auto_cancel_renewal_supported: true,
     fx_buffer_pct: 10,
     face_value_usd: 20,
     authorized_limit_usd: 22,
     strict_merchant_domain: 'cursor.com',
     expires_at: new Date(Date.now() + 72 * 3600 * 1000).toISOString(),
-    notes: 'Locked to cursor.com with +10% tax/FX cushion and 72h unused balance auto-reclaim.'
+    notes: 'Locked to cursor.com with +10% tax/FX cushion; recharge at $0 fee and close anytime to refund unused balance.'
   }
 ]);
 

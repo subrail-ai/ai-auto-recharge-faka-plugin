@@ -39,7 +39,7 @@
     "amount_minor": 2000,
     "max_accounts_per_card": 5,
     "auto_reclaim_hours": 72,
-    "notes": "Issues a 72h cursor.com-locked card on first order, then recharges active card at 0 second open fee for up to 5 accounts ($0.22-$0.52 amortized open fee)"
+    "notes": "Issues a cursor.com-locked reusable virtual card on first order, then recharges active card at $0 second open fee for up to 5 accounts ($0.22-$0.52 amortized open fee)"
   },
   "midjourney_std_30_card": {
     "sku_code": "AI_VCARD_MJ_30",
@@ -47,7 +47,7 @@
     "fulfillment_type": "disposable_card",
     "hosted_skin": "kinetic_monolith",
     "expires_in_seconds": 86400,
-    "notes": "Midjourney Standard $30 72h merchant-locked virtual card via buyer /r/:token link"
+    "notes": "Midjourney Standard $30 merchant-locked virtual card via buyer /r/:token link"
   },
   "gpt_plus_instant_acc": {
     "sku_code": "INV_GPT_PLUS_ACC_1M",

@@ -782,8 +782,10 @@ test('Cleanroom hygiene audit: zero secrets, full 6-digit BINs, wallets, or serv
   assert.ok(allFiles.length >= 15);
   for (const file of allFiles) {
     const content = await fs.readFile(file, 'utf8');
-    // Disallow raw IPv4 addresses, full 6-digit BIN fields, live secret prefixes, or EVM/TRON wallet addresses
-    assert.equal(/\b(?:25[0-5]|2[0-4]\d|[01]?\d\d?)(?:\.(?:25[0-5]|2[0-4]\d|[01]?\d\d?)){3}\b/.test(content), false, `IPv4 literal found in ${file}`);
+    // Disallow routable IPv4 addresses (allow local bind/loopback 0.0.0.0 / 127.0.0.1), full 6-digit BIN fields, live secret prefixes, or EVM/TRON wallet addresses
+    const nonLocalIps = (content.match(/\b(?:25[0-5]|2[0-4]\d|[01]?\d\d?)(?:\.(?:25[0-5]|2[0-4]\d|[01]?\d\d?)){3}\b/g) || [])
+      .filter((ip) => ip !== '0.0.0.0' && ip !== '127.0.0.1');
+    assert.equal(nonLocalIps.length, 0, `Routable IPv4 literal found in ${file}: ${nonLocalIps.join(', ')}`);
     assert.equal(/(?:bin6?|masked_pan|card_prefix)\D{0,16}\b\d{6}\b/i.test(content), false, `6-digit BIN found in ${file}`);
     assert.equal(/\bsk_live_[0-9a-zA-Z]{6,}\b/.test(content), false, `Live API key found in ${file}`);
     assert.equal(/\b0x[0-9a-fA-F]{40}\b/.test(content), false, `EVM wallet found in ${file}`);

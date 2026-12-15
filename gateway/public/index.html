@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SubRail · 自托管 AI 充值与 72h 虚拟卡发卡网关</title>
+  <title>SubRail · 自托管 AI 直充与虚拟卡自动发货网关</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230A0B0E'/%3E%3Cpath d='M6.5 9.5h11M6.5 14.5h11' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -30,7 +30,7 @@
 
       <nav class="gw-nav" id="topNavLinks" aria-label="主导航">
         <a href="#preflight-studio" data-nav-section="preflight-studio">离线预检</a>
-        <a href="#card-hardware" data-nav-section="card-hardware">72h 虚拟卡</a>
+        <a href="#card-hardware" data-nav-section="card-hardware">AI 专用虚拟卡</a>
         <a href="#demos-and-repos" data-nav-section="demos-and-repos">自提演示</a>
       </nav>
 
@@ -58,10 +58,10 @@
 
       <div class="gw-container gw-hero-head">
         <h1 class="gw-hero-h1" data-qa-text>
-          发卡站直连的 AI 直充<span class="gw-ink-muted gw-block-line">与 72h 虚拟卡交付网关</span>
+          发卡站直连的 AI 直充<span class="gw-ink-muted gw-block-line">与可续充虚拟卡交付网关</span>
         </h1>
         <p class="gw-hero-sub" data-qa-text>
-          零水印白板自提、充前 0 扣款体检与 72 小时一卡多用池。离线即可独立托管，配一行密钥无缝切入自动履约。
+          零水印白板自提、充前 0 扣款体检与一卡多用可续充池（随用随关退余额）。离线即可独立托管，配一行密钥无缝切入自动履约。
         </p>
 
         <div class="gw-hero-cta-bar">
@@ -101,8 +101,8 @@
               </div>
 
               <div class="gw-wb-sku-tabs" id="heroSkuTabs" role="tablist" aria-label="切换模拟订单商品">
-                <button type="button" class="gw-wb-sku-btn is-active" data-hero-sku="cursor">Cursor 72h</button>
-                <button type="button" class="gw-wb-sku-btn" data-hero-sku="midjourney">MJ 72h</button>
+                <button type="button" class="gw-wb-sku-btn is-active" data-hero-sku="cursor">Cursor 虚拟卡</button>
+                <button type="button" class="gw-wb-sku-btn" data-hero-sku="midjourney">MJ 虚拟卡</button>
                 <button type="button" class="gw-wb-sku-btn" data-hero-sku="chatgpt">GPT 直充</button>
               </div>
 
@@ -145,7 +145,7 @@
                         <rect x="0.75" y="0.75" width="40.5" height="30.5" rx="5.2" fill="url(#heroEmvGrad)" stroke="rgba(255,255,255,0.75)" stroke-width="1"/>
                         <path d="M13 1V31M29 1V31M1 11H13M1 21H13M29 11H41M29 21H41M13 16H29" stroke="#334155" stroke-width="1.05" stroke-opacity="0.78"/>
                       </svg>
-                      <span class="gw-hc-tag" id="heroCardTag">72H · 0% RECHARGE</span>
+                      <span class="gw-hc-tag" id="heroCardTag">0% RECHARGE · CLOSE ANYTIME</span>
                     </div>
                     <code class="gw-hc-pan" id="heroCardPan">4000 · 8420 · 1900 · 4821</code>
                     <div class="gw-hc-foot">
@@ -166,9 +166,9 @@
                       <span class="gw-hc-sig-strip">AUTHORIZED VIRTUAL RAIL</span>
                       <span class="gw-hc-cvc-badge"><span>CVC</span><code id="heroCardBackCvc">842</code></span>
                     </div>
-                    <p class="gw-hc-back-note">单商户锁死校验 · 72h 零续充费 · 拖拽可自由 360° 检视</p>
+                    <p class="gw-hc-back-note">单商户锁死校验 · 续充 0 手续费 · 随用随关退余额 · 拖拽 360° 检视</p>
                     <div class="gw-hc-back-foot">
-                      <span class="gw-hc-back-tag">MERCHANT-LOCKED · 72H</span>
+                      <span class="gw-hc-back-tag">MERCHANT-LOCKED · REUSABLE</span>
                       <button type="button" class="gw-hc-flip-pill" id="heroCardFlipFrontBtn">正面 ↻</button>
                     </div>
                   </div>
@@ -197,7 +197,7 @@
                   <strong id="hwDelivStep3">0 品牌水印 · 4 语种</strong>
                 </div>
               </div>
-              <a href="/r/rdm_demo_cursor_card72h" class="gw-inline-link" id="hwOpenVoucherLink">打开真实 Cursor 72h 核销券 →</a>
+              <a href="/r/rdm_demo_cursor_card72h" class="gw-inline-link" id="hwOpenVoucherLink">打开真实 Cursor 虚拟卡核销券 →</a>
             </div>
           </div>
         </div>
@@ -293,7 +293,7 @@
           <div class="gw-card-column">
             <div class="uv-radio-inputs gw-card-presets" id="homeCardPresets" role="tablist" aria-label="虚拟卡锁定商户">
               <span class="uv-seg-thumb" aria-hidden="true"></span>
-              <button type="button" class="uv-radio-btn is-active" data-card-scene="cursor">cursor.com · 72h</button>
+              <button type="button" class="uv-radio-btn is-active" data-card-scene="cursor">cursor.com · 专卡</button>
               <button type="button" class="uv-radio-btn" data-card-scene="midjourney">midjourney.com</button>
               <button type="button" class="uv-radio-btn" data-card-scene="openai">openai.com API</button>
             </div>
@@ -315,7 +315,7 @@
                         <rect x="0.75" y="0.75" width="40.5" height="30.5" rx="5.2" fill="#E2E8F0" stroke="rgba(255,255,255,0.65)" stroke-width="1"/>
                         <path d="M13 1V31M29 1V31M1 11H13M1 21H13M29 11H41M29 21H41M13 16H29" stroke="#475569" stroke-width="1.05" stroke-opacity="0.72"/>
                       </svg>
-                      <span class="px-card-rail-tag">ZERO RECHARGE FEE · 72H</span>
+                      <span class="px-card-rail-tag">0% RECHARGE · CLOSE ANYTIME</span>
                     </div>
                     <div class="px-card-pan-row">
                       <code class="px-card-pan" id="homeCardPan">4000 · 8420 · 1900 · 4821</code>
@@ -338,10 +338,10 @@
                     </div>
                     <div class="px-card-back-copy">
                       <p>单商户锁死校验 · +10% 汇率税费缓冲余款自动退回余额</p>
-                      <p>72 小时内重复追充 0 手续费 · 1 张卡稳摊 5–6 个独立账号</p>
+                      <p>重复追充 0 手续费 · 1 张卡稳摊 5–6 个独立账号 · 用完随时关退余款</p>
                     </div>
                     <div class="px-card-back-foot">
-                      <span class="px-back-tag">MERCHANT-LOCKED · 72H RECLAIM</span>
+                      <span class="px-back-tag">MERCHANT-LOCKED · CLOSE ANYTIME</span>
                       <button type="button" class="px-card-flip-btn" id="homeCardFlipFront">返回正面 ↻</button>
                     </div>
                   </div>
@@ -356,7 +356,7 @@
           <div class="gw-hw-panel" id="homeHwPanel">
             <h2 class="gw-h2-dark" data-qa-text>一张卡稳摊 5–6 号，开卡费直降 83%</h2>
             <p class="gw-body-dark" data-qa-text>
-              不必一单开一张新卡：单张活卡 72 小时零手续费追充，开卡成本由 5–6 个同平台账号平摊，累计预存享更低开卡阶梯。
+              不必一单开一张新卡：单张活卡续充零手续费，用完随时关退余款，开卡成本由 5–6 个同平台账号平摊，累计预存享更低开卡阶梯。
             </p>
 
             <div class="gw-calc-controls">
@@ -386,7 +386,7 @@
                 <strong id="homeAmortizedFee" class="gw-odometer" aria-live="polite">$0.52</strong>
               </div>
               <div class="gw-metric-cell">
-                <span>72h 二次追充费</span>
+                <span>活卡二次追充费</span>
                 <strong>$0.00</strong>
               </div>
               <div class="gw-metric-cell">
@@ -401,7 +401,7 @@
                   <input type="checkbox" id="homeProviderSwitch" />
                   <span class="uv-knob"></span>
                 </label>
-                <span class="gw-switch-text" id="homeProviderLabel">启用云端 72h 自动履约（当前：本地离线 manual）</span>
+                <span class="gw-switch-text" id="homeProviderLabel">启用云端自动履约（当前：本地离线 manual）</span>
               </div>
 
               <div class="gw-env-bar">
@@ -427,7 +427,7 @@
           <div class="gw-arch-cell gw-arch-demos" data-reveal="pop">
             <h2 class="gw-h2" data-qa-text>直接点开白板自提台实测</h2>
             <p class="gw-body" data-qa-text>
-              本地 SQLite 沙盒已预置 5 组可重复体验凭证，覆盖 ChatGPT、Claude、Gemini、SuperGrok 与 72h 虚拟卡完整结账套件。
+              本地 SQLite 演练库已预置 5 组可重复体验凭证，覆盖 ChatGPT、Claude、Gemini、SuperGrok 与单商户锁虚拟卡完整结账套件。
             </p>
 
             <div class="gw-demo-list">
@@ -461,7 +461,7 @@
               </a>
               <a class="gw-demo-row" href="/r/rdm_demo_cursor_card72h">
                 <div>
-                  <strong>Cursor Pro 72h 虚拟卡 + 免税邮编 97201 结账包</strong>
+                  <strong>Cursor Pro 单商户锁虚拟卡 + 免税邮编 97201 结账包</strong>
                   <code>rdm_demo_cursor_card72h</code>
                 </div>
                 <span class="gw-row-go">进入 →</span>
@@ -496,7 +496,7 @@
               </div>
               <div class="gw-repo-item">
                 <strong>mcp-virtual-card-ai-topup</strong>
-                <span>标准 stdio MCP 工具集，直连直充协议与 72h 可追充虚拟卡</span>
+                <span>标准 stdio MCP 工具集，直连直充协议与可续充 AI 专用虚拟卡</span>
               </div>
               <div class="gw-repo-item">
                 <strong>ai-subscription-card-matrix</strong>

@@ -1,97 +1,69 @@
 <p align="center">
-  <img src="./assets/logo.svg" width="84" alt="SubRail Open-Source Gateway" />
+  <img src="./assets/preview-parallax.png" alt="Self-Hosted AI Auto-Fulfillment Gateway & Zero-Watermark Buyer Portal" width="100%" />
 </p>
 
 <h1 align="center">ai-auto-recharge-faka-plugin</h1>
 
 <p align="center">
-  <strong>Self-Hosted Buyer Redemption Portal, AI Auto-Fulfillment Gateway & Storefront Connectors</strong><br/>
-  <sub>AI 协议充值与自动发货网关 · 虚拟卡自动开卡与卡台对接 · 独角数卡 (DujiaoKA) / Dujiao-Next / 异次元发卡 (ACG-Faka) / ZCard / 彩虹易支付 / any-auto-register 卡池桥接</sub>
+  <strong>Self-Hosted AI Subscription Auto-Delivery Gateway &amp; Zero-Watermark Buyer Redemption Portal</strong><br/>
+  <sub>给 AI 代充商和发卡站长用的自动发货网关与零水印买家提卡页 · 原生适配 独角数卡 / Dujiao-Next / 异次元发卡 / ZCard / 彩虹易支付 / Digiseller / Plati / Telegram 机器人</sub>
 </p>
 
 <p align="center">
-  <a href="./README.md">English</a> ·
-  <a href="./README.zh-CN.md">简体中文</a> ·
-  <a href="./README.ru.md">Русский</a> ·
+  <a href="./README.md"><strong>English</strong></a> ·
+  <a href="./README.zh-CN.md"><strong>简体中文</strong></a> ·
+  <a href="./README.ru.md"><strong>Русский</strong></a> ·
   <a href="./gateway/docker-compose.yml">Docker Compose</a> ·
-  <a href="./DESIGN.md">UI Spec</a>
+  <a href="https://github.com/subrail-ai/ai-subscription-card-matrix">16-AI Card Matrix</a>
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Node.js-%E2%89%A520.0%20ESM-111827?style=flat-square" alt="Node 20+" />
-  <img src="https://img.shields.io/badge/Runtime-Zero%20Dependencies-1D4ED8?style=flat-square" alt="Zero Dependencies" />
-  <img src="https://img.shields.io/badge/Mode-Self--Hosted%20Offline%20First-16A34A?style=flat-square" alt="Offline First" />
+  <img src="https://img.shields.io/badge/Dependencies-Zero%20External%20npm-1D4ED8?style=flat-square" alt="Zero Dependencies" />
+  <img src="https://img.shields.io/badge/Mode-100%25%20Offline%20First-16A34A?style=flat-square" alt="Offline First" />
   <img src="https://img.shields.io/badge/License-MIT-475569?style=flat-square" alt="MIT License" />
 </p>
 
 ---
 
-## Overview
+## Why Storefront Owners Use This
 
-**`ai-auto-recharge-faka-plugin`** is a zero-dependency Node.js 20+ self-hosted fulfillment gateway and storefront connector suite for digital storefronts (**独角数卡 DujiaoKA**, **Dujiao-Next**, **异次元发卡 ACG-Faka**, **ZCard**, **彩虹易支付**, **Digiseller**, **Plati.Market**, and **Telegram Bots**).
+Selling ChatGPT Plus, Claude Pro, Gemini, SuperGrok, Cursor, or Midjourney manually breaks down fast: buyers send expired cookies, accounts already have active plans, and resellers get burned by duplicate charges or platform watermarks.
 
-It runs **100% locally and offline out of the box** backed by built-in SQLite (`node:sqlite`, with atomic JSON fallback) for manual operator queues or local virtual card pools (`any-auto-register` `cards.db` feeder), ships a zero-watermark Pure Gallery White buyer redemption portal (`/r/:token`, `zh-CN / EN / RU / ES`) and 2.5D architectural showcase (`/`), and lets you switch to an external managed fulfillment rail (`FULFILLMENT_PROVIDER=subrail`) via a **single `.env` flag** when you choose not to operate card pools or protocol runners yourself (claim **$500 free sandbox credits `sk_test_*`**, no card required, at <https://subrailapi.com/login?lang=en&utm_source=github_faka>).
+**`ai-auto-recharge-faka-plugin`** solves all three with **zero external npm dependencies** and runs **100% locally out of the box**:
 
-### Previews (Local Self-Hosted Gateway)
+1. **Zero-Watermark Buyer Redemption Portal (`/r/:token`, EN / 中文 / Русский / ES)**: Buyers open your link, see **only your store**, paste their session or claim their merchant-locked virtual card in 15 seconds — no account password required.
+2. **Pre-Payment Account Check (`$0.00` Risk Gate)**: Automatically catches expired sessions, malformed cookies, or accounts that already have an active Pro subscription **before** any balance is deducted.
+3. **Ready Storefront Webhooks**: Fail-closed signature verification &amp; order locking for **DujiaoKA**, **Dujiao-Next**, **ACG-Faka**, **ZCard**, **EPay**, **Digiseller / Plati.Market**, and **Telegram Shop Bots**.
+4. **Offline First, Optional Cloud Rail in 1 `.env` Line**: Start with your own local manual queue (`manual`) or local SQLite card pool (`local_card` + `any-auto-register` feeder bridge). If you do not want to maintain overseas cards or top-up scripts yourself, flip `FULFILLMENT_PROVIDER=subrail` to connect managed AI direct top-ups &amp; reusable virtual cards (`$0` top-up fee, close anytime to refund unused balance).
 
-| 2.5D Gallery Showcase (`/`) | Zero-Watermark Buyer Redemption (`/r/:token`) |
-| :---: | :---: |
-| ![Showcase Preview](./assets/preview-parallax.png) | ![Buyer Redemption Preview](./assets/preview-redeem.png) |
+### Live Buyer Redemption Portal (`/r/:token`)
 
----
-
-## Architecture
-
-```text
-  Storefront Webhook (DujiaoKA / Dujiao-Next / ACG-Faka / ZCard / EPay / Digiseller)
-         │
-         ▼  fail-closed HMAC / SHA-256 / EPay MD5 + SQLite/File order lock
-  ┌────────────────────────────────────────────────────────────────────────────┐
-  │  Self-Hosted Fulfillment Gateway (gateway/src/server.mjs, localhost:8788) │
-  │  ├─ /                  2.5D Gallery Showcase & Interactive Voucher Lookup  │
-  │  ├─ /r/:token          4-Language Zero-Watermark Buyer Redemption Portal    │
-  │  ├─ /api/preflight     Offline Session/Cookie Validator ($0.00 Risk Gate)   │
-  │  └─ Provider Router    FULFILLMENT_PROVIDER = manual | local_card | subrail│
-  └──────────┬───────────────────────────┬──────────────────────────┬──────────┘
-             ▼                           ▼                          ▼
-   [ManualQueueProvider]      [LocalCardPoolProvider]     [SubRailCloudProvider]
-   Offline operator queue     Local SQLite card pool +    Optional 1-line .env switch
-   + atomic ticket state      any-auto-register bridge    to managed API (60+ SKUs)
-```
-
-### Self-Hosted vs. Optional Managed Switch
-
-| Capability | `manual` (Default Local) | `local_card` (Local Pool) | `subrail` (1-Line `.env`) |
-| :--- | :--- | :--- | :--- |
-| **External API Key Required** | No (`0` dependencies) | No (`gateway.sqlite`) | Yes (`SUBRAIL_API_KEY`) |
-| **Order Storage & Idempotency** | Local SQLite / JSON | Local SQLite / JSON | Local Lock + Remote `Idempotency-Key` |
-| **Offline Credential Preflight** | Included (`preflight.mjs`) | Included (`preflight.mjs`) | Offline + Live Upstream Check |
-| **72h Card Amortization Math** | Buyer Pickup Guide | Local Card Reveal (`cards`) | Managed Visa/Mastercard Issuance |
-| **Storefront Webhook Support** | All 6 Storefronts | All 6 Storefronts | All 6 Storefronts |
+<p align="center">
+  <img src="./assets/preview-redeem.png" alt="Zero-Watermark Buyer Redemption Portal Preview" width="96%" />
+</p>
 
 ---
 
-## Quick Start (Zero API Key Required)
+## Run Locally in 30 Seconds (No API Key Needed)
 
 ```bash
 git clone https://github.com/subrail-ai/ai-auto-recharge-faka-plugin.git
 cd ai-auto-recharge-faka-plugin
 
-# 1. Start the self-hosted gateway & buyer redemption UI (SQLite + demo vouchers)
+# 1. Start the local gateway & buyer redemption UI (built-in SQLite + demo orders)
 npm run start:gateway
-# -> Showcase: http://localhost:8788/
-# -> Buyer Demo (ChatGPT Direct): http://localhost:8788/r/rdm_demo_chatgpt_direct
-# -> Buyer Demo (Cursor 72h Card): http://localhost:8788/r/rdm_demo_cursor_card72h
-# -> Buyer Demo (Claude Renewal Boundary): http://localhost:8788/r/rdm_demo_claude_manual
+# -> Gateway Overview:        http://localhost:8788/
+# -> ChatGPT Direct Demo:     http://localhost:8788/r/rdm_demo_chatgpt_direct
+# -> Cursor Card Demo:        http://localhost:8788/r/rdm_demo_cursor_card72h
+# -> Claude Renewal Boundary: http://localhost:8788/r/rdm_demo_claude_manual
 
-# 2. Run local preflight & gateway smoke checks
+# 2. Run local smoke demo & full test suite
 npm run demo
-
-# 3. Run full test suite (HMAC, EPay, ZCard, SQLite gateway, feeder bridge, cleanroom guard)
 npm test
 ```
 
-Or launch via Docker:
+Or run with Docker:
 
 ```bash
 cd gateway
@@ -100,27 +72,36 @@ docker compose up --build
 
 ---
 
-## Included Modules
+## Choose Your Fulfillment Mode (`FULFILLMENT_PROVIDER`)
 
-- **`gateway/`** — Complete standalone fulfillment HTTP server (`server.mjs`), SQLite/JSON persistence (`storage.mjs`), offline credential preflight (`preflight.mjs`), pluggable providers (`providers.mjs`), Pure Gallery White 2.5D showcase (`public/index.html`), and 4-language zero-watermark buyer portal (`public/redeem.html`).
-- **`connectors/dujiao-next-webhook/`** — Fail-closed adapters for **独角数卡 / Dujiao-Next**, **异次元发卡 (ACG-Faka)**, **ZCard** (`X-ZCard-Signature`), and **彩虹易支付 (EPay MD5)** (`adapters.mjs`).
-- **`connectors/digiseller-plati/`** — Localized Russian/English Digiseller & Plati.Market webhook normalizer.
-- **`bridges/any-auto-register-card-feeder/`** — Safe SQLite bridge (`feeder.mjs`) to seed `any-auto-register` (`platforms/chatgpt/payment_channels/direct/card_store.py`) `cards.db` with `--dry-run` and strict `--max-spend-usd` caps.
-- **`starters/telegram-auto-shop-bot/`** — Minimal Telegram shop starter for instant voucher minting and delivery.
+| Feature | `manual` (Default Local) | `local_card` (Your Card Pool) | `subrail` (1-Line `.env` Switch) |
+| :--- | :--- | :--- | :--- |
+| **External API Key Required** | No (`0` dependencies) | No (`gateway.sqlite`) | Yes (`SUBRAIL_API_KEY`) |
+| **Buyer `/r/:token` White-Label Portal** | Included (4 languages) | Included (4 languages) | Included (4 languages) |
+| **Pre-Charge Account Check (`$0` reject)** | Local format &amp; expiry check | Local format &amp; expiry check | Local + live upstream check |
+| **Virtual Card Delivery** | Manual queue / guide | Dispenses from local SQLite pool | Managed Visa/MC (`$0` top-up, close anytime) |
+| **Storefront Webhooks** | All 6 storefronts + TG Bot | All 6 storefronts + TG Bot | All 6 storefronts + TG Bot |
+
+Want to test managed delivery without risking real funds? Sign up with email for free test mode (`sk_test_*`) at [subrailapi.com](https://subrailapi.com/?lang=en&utm_source=github_faka) (**0% USDT BEP20/TRC20 deposit fee**, `$10` min when going live).
 
 ---
 
-## Security & Platform Boundaries
+## Included Modules
 
-- **Fail-Closed Inbound Verification**: Unconfigured webhook secrets (`EPAY_KEY`, `ZCARD_WEBHOOK_SECRET`, `STOREFRONT_HMAC_SECRET`, `STOREFRONT_WEBHOOK_TOKEN`) reject requests with HTTP `401` unless `ALLOW_INSECURE_DEV=true` is explicitly enabled in local sandbox testing.
-- **No Browser-Side `sk_*` Exposure**: All privileged API keys remain strictly server-side; buyers interact exclusively via single-order scoped `/r/:token` redemption vouchers.
-- **Honest Platform Boundaries**: Platforms that do not expose programmatic auto-cancel APIs (e.g. Claude, Devin) surface an explicit buyer banner reminding users to manage renewal in billing settings.
+- **`gateway/`** — Standalone Node 20+ server (`server.mjs`), SQLite/JSON storage (`storage.mjs`), offline credential preflight (`preflight.mjs`), provider router (`providers.mjs`), and 4-language buyer UI (`public/redeem.html`).
+- **`connectors/dujiao-next-webhook/`** — Fail-closed adapters for **DujiaoKA / Dujiao-Next**, **ACG-Faka**, **ZCard** (`X-ZCard-Signature`), and **EPay (MD5)**. Rejects unauthenticated webhooks with HTTP `401` by default.
+- **`connectors/digiseller-plati/`** — Digiseller &amp; Plati.Market SHA-256 webhook handler returning `?lang=ru` white-label links.
+- **`bridges/any-auto-register-card-feeder/`** — SQLite bridge (`feeder.mjs`) compatible with `any-auto-register` `cards.db` with `--dry-run` and `--max-spend-usd` caps.
+- **`starters/telegram-auto-shop-bot/`** — Minimal Telegram shop bot starter for instant order delivery.
 
-## Related Repositories
+---
 
-- [`mcp-virtual-card-ai-topup`](https://github.com/subrail-ai/mcp-virtual-card-ai-topup) — Stdio MCP server for AI coding assistants with spend guardrails.
-- [`ai-subscription-fulfillment-sdk`](https://github.com/subrail-ai/ai-subscription-fulfillment-sdk) — Zero-dependency Node.js, TypeScript, and Python SDKs.
-- [`ai-subscription-card-matrix`](https://github.com/subrail-ai/ai-subscription-card-matrix) — Offline AI billing compatibility dataset and Stripe `decline_code` diagnostic CLI.
+## Related Open-Source Tools
+
+- **16-AI Virtual Card Compatibility Matrix &amp; Stripe Decline Fixer**: [`ai-subscription-card-matrix`](https://github.com/subrail-ai/ai-subscription-card-matrix)
+- **Node.js / TypeScript / Python SDK**: [`ai-subscription-fulfillment-sdk`](https://github.com/subrail-ai/ai-subscription-fulfillment-sdk)
+- **Spend-Guarded MCP Server for AI Agents**: [`mcp-virtual-card-ai-topup`](https://github.com/subrail-ai/mcp-virtual-card-ai-topup)
+- **Telegram Updates &amp; Merchant Desk**: [`@SubRailNews`](https://t.me/SubRailNews) · [`@SubRailHQ`](https://t.me/SubRailHQ)
 
 ## License
 

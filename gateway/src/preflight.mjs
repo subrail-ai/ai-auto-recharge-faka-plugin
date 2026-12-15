@@ -538,7 +538,7 @@ export function validateCredentialOffline(protocol, rawInput, options = {}) {
       auto_cancel_renewal_supported: true,
       detected_format: 'card_rail',
       normalized_credential: '',
-      summary: 'Ready to provision 72h merchant-locked virtual card.',
+      summary: 'Ready to provision merchant-locked virtual card.',
       redacted_preview: 'none (card rail)',
       checks
     };
